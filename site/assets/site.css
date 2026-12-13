@@ -388,20 +388,46 @@ ul {
   letter-spacing: -0.045em;
 }
 
+.hero .kicker {
+  margin-top: 12px;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
 .hero .lead {
-  max-width: 620px;
-  margin: 16px auto 30px;
+  max-width: 600px;
+  margin: 14px auto 28px;
   font-size: 19px;
+  text-wrap: pretty;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pills li {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .hero .actions {
   justify-content: center;
 }
 
-.hero .tag {
-  display: block;
-  margin-top: 16px;
-}
 
 /* Screenshots */
 
@@ -421,21 +447,6 @@ ul {
   border-radius: 30px;
   box-shadow: var(--shadow);
   scroll-snap-align: center;
-}
-
-.wide-shot {
-  width: 100%;
-  height: auto;
-  margin-top: 32px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-}
-
-.wide-shot.landscape {
-  max-width: 820px;
-  margin-inline: auto;
-  border-radius: 26px;
 }
 
 /* Sections */
@@ -474,21 +485,6 @@ section > h2 {
 .card .actions {
   margin-top: auto;
   padding-top: 10px;
-}
-
-/* A short list of what a smaller app does. */
-
-.points {
-  max-width: 620px;
-  margin: 0 auto;
-}
-
-.points li + li {
-  margin-top: 8px;
-}
-
-.points li::marker {
-  color: var(--accent);
 }
 
 /* The iPhone source: text on the left, one button per store on the right. */
@@ -631,10 +627,6 @@ footer a[aria-current='page'] {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
-.points a {
-  color: var(--accent);
-  font-weight: 600;
-}
 
 /* An app's download card: the button keeps a sensible width on a computer. */
 
@@ -644,4 +636,213 @@ footer a[aria-current='page'] {
 
 .card.get .btn {
   flex: 0 1 280px;
+}
+
+/* A big screenshot under the hero, with a phone over its corner. */
+
+.stage {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding-bottom: 7%;
+}
+
+.stage .main-shot {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.stage.landscape {
+  max-width: 860px;
+  padding-bottom: 0;
+}
+
+.stage.landscape .main-shot {
+  border-radius: 28px;
+}
+
+.stage .phone-shot {
+  position: absolute;
+  right: -1.5%;
+  bottom: 0;
+  width: 21%;
+  height: auto;
+  border-radius: 13% / 6%;
+  box-shadow: 0 0 0 1px var(--line), 0 30px 60px -24px rgb(31 26 20 / 0.6);
+}
+
+/* Spotlights: words on one side, a picture on the other, alternating. */
+
+.spot {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 56px;
+  padding-top: 112px;
+}
+
+.spot.flip .spot-text {
+  order: 2;
+}
+
+.spot.phone {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.spot h2 {
+  margin: 8px 0 14px;
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  letter-spacing: -0.035em;
+}
+
+.spot p {
+  max-width: 460px;
+  font-size: 18px;
+  text-wrap: pretty;
+}
+
+.shot {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.phone-img {
+  width: min(260px, 70%);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 34px;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow);
+}
+
+/* What a smaller app does: a short list with orange ticks. */
+
+.ticks {
+  display: grid;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0;
+  gap: 14px;
+  list-style: none;
+}
+
+.ticks li {
+  position: relative;
+  padding-left: 34px;
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--sand);
+}
+
+.ticks li::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 7px;
+  width: 8px;
+  height: 5px;
+  border-bottom: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.ticks a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Footer: the apps on one line, GitHub and Discord on the next. */
+
+footer nav + nav {
+  margin-top: -2px;
+}
+
+/* Home: Discord at the very bottom, in the small grey text. */
+
+.discord {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-3);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--ease);
+}
+
+.discord svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.discord:hover {
+  color: var(--accent);
+}
+
+/* The name and the apps rise in quickly when the home page opens. */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.wordmark,
+.app-list li {
+  animation: rise 0.45s ease both;
+}
+
+.app-list li:nth-child(1) { animation-delay: 0.08s; }
+.app-list li:nth-child(2) { animation-delay: 0.12s; }
+.app-list li:nth-child(3) { animation-delay: 0.16s; }
+.app-list li:nth-child(4) { animation-delay: 0.2s; }
+.app-list li:nth-child(5) { animation-delay: 0.24s; }
+
+@media (max-width: 760px) {
+  .spot,
+  .spot.phone {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 80px;
+  }
+  .spot.flip .spot-text {
+    order: 0;
+  }
+  .spot p {
+    font-size: 17px;
+  }
+  .stage .phone-shot {
+    width: 26%;
+    right: -2%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark,
+  .app-list li {
+    animation: none;
+  }
 }

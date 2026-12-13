@@ -52,10 +52,14 @@ These apply to every evropiani repository, public or private.
 - The home page is only the word "evropiani" and the app icons with their
   names (the owner's wish), and at the very bottom the update buttons: the
   iPhone source for FlareStore, AltStore and SideStore, and one Obtainium
-  button per Android app (an Obtainium link adds one app). Each app has its
+  button per Android app (an Obtainium link adds one app), and under them
+  only the Discord logo with @evropiani (no explanation text, the owner's
+  wish). Each app has its
   own folder (`site/Kultr/`,
   `site/Kinema/`, …), so its address is `/Kultr/` and so on. Kultr and Kinema
-  get detailed pages, the others short ones.
+  get detailed pages (a hero with a big screenshot, then spotlights that
+  alternate words and pictures, then a grid of the rest), the others short
+  ones (a hero, a ticked list, the download card).
 - Every link is relative, because the site lives under `/Website/` until the
   custom domain is set, and at `/` afterwards. `scripts/check.mjs` fails on
   a link that starts with `/` or points at a missing file.
