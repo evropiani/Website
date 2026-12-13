@@ -50,14 +50,18 @@ These apply to every evropiani repository, public or private.
   no build step, no web fonts, no third-party requests; the only script is
   the address fix in `404.html`.
 - The home page is only the word "evropiani" and the app icons with their
-  names (the owner's wish); each app has its own folder (`site/Kultr/`,
+  names (the owner's wish), and at the very bottom the update buttons: the
+  iPhone source for FlareStore, AltStore and SideStore, and one Obtainium
+  button per Android app (an Obtainium link adds one app). Each app has its
+  own folder (`site/Kultr/`,
   `site/Kinema/`, …), so its address is `/Kultr/` and so on. Kultr and Kinema
   get detailed pages, the others short ones.
 - Every link is relative, because the site lives under `/Website/` until the
   custom domain is set, and at `/` afterwards. `scripts/check.mjs` fails on
   a link that starts with `/` or points at a missing file.
 - A new app: a folder with an `index.html` like the short pages, its icon
-  in `site/assets/img/apps/`, a tile on the home page and a link in every
-  page's footer.
+  in `site/assets/img/apps/`, a tile on the home page, a link in every
+  page's footer, and an Obtainium button on the home page if it has an
+  Android app.
 - KTube's page stays careful: unofficial, not affiliated with YouTube or
   Google, no YouTube logo, no claims about ads or downloading.
