@@ -42,6 +42,29 @@ for (const file of all) {
   }
 }
 
+// Addresses written out in full for evropiani.com (link previews, the
+// sitemap, the iPhone source in the store badges) point at files that exist,
+// and each page names its own address as the canonical one.
+const DOMAIN = 'https://evropiani.com/';
+const COPIED = ['apps.json', 'announcements.json']; // put in by scripts/copies.mjs at deploy time
+const sitemap = readFileSync(join(SITE, 'sitemap.xml'), 'utf8');
+for (const file of [...all, join(SITE, 'sitemap.xml')]) {
+  const page = relative(SITE, file);
+  const text = readFileSync(file, 'utf8');
+  for (const [full] of text.matchAll(/https(?::|%3A)(?:\/|%2F){2}evropiani\.com(?:\/|%2F)[^"<\s&]*/gi)) {
+    const path = decodeURIComponent(full).slice(DOMAIN.length);
+    if (COPIED.includes(path)) continue;
+    const target = !path || path.endsWith('/') ? join(SITE, path, 'index.html') : join(SITE, path);
+    if (!existsSync(target)) problems.push(`${page}: ${full} is not a file on the site`);
+  }
+  if (!page.endsWith('.html') || page === '404.html') continue;
+  const own = DOMAIN + page.replace(/index\.html$/, '');
+  const canonical = text.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (canonical !== own) problems.push(`${page}: canonical address should be ${own}, is ${canonical ?? 'missing'}`);
+  if (!text.includes(`<meta property="og:url" content="${own}" />`)) problems.push(`${page}: og:url should be ${own}`);
+  if (!sitemap.includes(`<loc>${own}</loc>`)) problems.push(`sitemap.xml: ${own} is missing`);
+}
+
 // Every app folder has a page, and the home page links to each of them.
 const home = readFileSync(join(SITE, 'index.html'), 'utf8');
 for (const name of readdirSync(SITE)) {

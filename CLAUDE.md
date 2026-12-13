@@ -62,7 +62,14 @@ These apply to every evropiani repository, public or private.
   ones (a hero, a ticked list, the download card).
 - Every link is relative, because the site lives under `/Website/` until the
   custom domain is set, and at `/` afterwards. `scripts/check.mjs` fails on
-  a link that starts with `/` or points at a missing file.
+  a link that starts with `/` or points at a missing file. Only the
+  canonical and og: tags, `sitemap.xml` and the iPhone source badges write
+  `https://evropiani.com/` in full; the check keeps them pointing at real
+  files.
+- `apps.json` (the iPhone source) and `announcements.json` are not in git:
+  `scripts/copies.mjs` copies them in at deploy time from the source gist and
+  from kultr.cc, and the workflow's half-hourly timer redeploys when either
+  changed. Edit announcements in Kultr_Website, not here.
 - A new app: a folder with an `index.html` like the short pages, its icon
   in `site/assets/img/apps/`, a tile on the home page, a link in every
   page's footer, and an Obtainium button on the home page if it has an

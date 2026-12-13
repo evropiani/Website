@@ -14,3 +14,7 @@ node_modules/
 *.p8
 *.pem
 *.mobileprovision
+
+# Copied in at deploy time by scripts/copies.mjs
+site/apps.json
+site/announcements.json
