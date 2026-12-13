@@ -67,5 +67,8 @@ These apply to every evropiani repository, public or private.
   in `site/assets/img/apps/`, a tile on the home page, a link in every
   page's footer, and an Obtainium button on the home page if it has an
   Android app.
+- The store buttons are the black badges with each store's logo
+  (`site/assets/img/stores/`), the same on every page, and always in the
+  order FlareStore, AltStore, SideStore, then Obtainium.
 - KTube's page stays careful: unofficial, not affiliated with YouTube or
   Google, no YouTube logo, no claims about ads or downloading.

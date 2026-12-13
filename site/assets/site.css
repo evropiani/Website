@@ -846,3 +846,28 @@ footer nav + nav {
     animation: none;
   }
 }
+
+/* The same badges in each app page's "Updates on iPhone" card, and the
+   Obtainium badge in Kultr's Android card. */
+
+.card.source .badges {
+  flex: 1 1 auto;
+  justify-content: flex-end;
+}
+
+.badges.start {
+  justify-content: flex-start;
+}
+
+.card .badges.start {
+  margin-top: 2px;
+}
+
+@media (max-width: 640px) {
+  .card.source .badges {
+    justify-content: center;
+  }
+  .card.get .btn {
+    flex: 1 1 auto;
+  }
+}
