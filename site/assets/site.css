@@ -199,6 +199,12 @@ ul {
   border-radius: 8px;
 }
 
+/* A black icon on the black badge: a faint edge shows the tile. */
+
+.badge img.dark-tile {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22);
+}
+
 .badge span {
   display: flex;
   flex-direction: column;
