@@ -157,19 +157,81 @@ ul {
   text-transform: uppercase;
 }
 
-.updates .actions {
-  justify-content: center;
-  gap: 8px;
-}
-
 .updates .small {
   max-width: 560px;
 }
 
-.btn.sm {
-  min-height: 38px;
-  padding: 0 16px;
-  font-size: 15px;
+/* Store badges, in the style of app store badges: black, the store's logo,
+   a small line over the store's name. Black in dark mode too. */
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  min-width: 168px;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px 0 14px;
+  border: 1px solid #a6a6a6;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.badge img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.badge span {
+  display: flex;
+  flex-direction: column;
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-align: left;
+}
+
+.badge small {
+  margin-bottom: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* On a phone, two badges a row, all the same width. */
+
+@media (max-width: 420px) {
+  .updates-group,
+  .badges {
+    width: 100%;
+  }
+  .badge {
+    min-width: 0;
+    flex: 0 1 calc(50% - 5px);
+    padding: 0 10px;
+  }
+  .badge span {
+    font-size: 19px;
+  }
 }
 
 .wordmark {
