@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Not found — evropiani</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      // GitHub Pages serves this page for any missing address, at any depth.
+      // Without a custom domain the site lives under /<repository>/, with one
+      // at /. Find that start, send /kultr, /KTUBE/ and the like to the app's
+      // real page (addresses are case-sensitive here), and load this page's
+      // style from the start of the site. The links are added here rather than
+      // written below so the browser doesn't fetch them from the wrong place.
+      (function () {
+        var apps = ['Kultr', 'Kinema', 'KTube', 'KSocial', 'Klean'];
+        var parts = location.pathname.split('/');
+        var depth = /\.github\.io$/.test(location.hostname) ? 2 : 1;
+        var base = parts.slice(0, depth).join('/') + '/';
+        var rest = parts.slice(depth);
+        var first = (rest[0] || '').toLowerCase();
+        for (var i = 0; i < apps.length; i++) {
+          if (apps[i].toLowerCase() === first && rest[0] !== apps[i]) {
+            rest[0] = apps[i];
+            if (rest.length === 1) rest.push('');
+            location.replace(base + rest.join('/') + location.search + location.hash);
+            return;
+          }
+        }
+        var head = document.head;
+        var tag = document.createElement('base');
+        tag.href = base;
+        head.appendChild(tag);
+        [['icon', 'favicon.png'], ['stylesheet', 'assets/site.css']].forEach(function (link) {
+          var el = document.createElement('link');
+          el.rel = link[0];
+          el.href = link[1];
+          head.appendChild(el);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="wrap lost">
+      <h1>Nothing here.</h1>
+      <p>This page doesn&rsquo;t exist, or not any more.</p>
+      <a class="btn primary" href="./">Go to evropiani</a>
+    </main>
+  </body>
+</html>

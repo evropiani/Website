@@ -1,0 +1,518 @@
+/* evropiani — the look of the apps: cream pages, warm black text, one
+   orange; warm charcoal when the device is in dark mode. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f6f0e5;
+  --paper: #fffcf6;
+  --sand: #eadfcc;
+  --sand-hover: #e2d4bd;
+  --ink: #1f1a14;
+  --ink-2: #5a5046;
+  --ink-3: #6e6255;
+  --line: rgb(31 26 20 / 0.12);
+  --accent: #b24c1d;
+  --on-accent: #fffcf6;
+  --shadow: 0 18px 40px -22px rgb(31 26 20 / 0.45);
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Inter, system-ui, sans-serif;
+  --ease: 0.25s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1a17;
+    --paper: #26231f;
+    --sand: rgb(243 237 226 / 0.1);
+    --sand-hover: rgb(243 237 226 / 0.15);
+    --ink: #f3ede2;
+    --ink-2: rgb(243 237 226 / 0.72);
+    --ink-3: rgb(243 237 226 / 0.58);
+    --line: rgb(243 237 226 / 0.1);
+    --accent: #ff7a3d;
+    --on-accent: #1c1a17;
+    --shadow: 0 18px 40px -22px rgb(0 0 0 / 0.8);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font: 17px/1.6 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* App icons: rounded like on a phone, with a hairline and a soft shadow. */
+
+.icon {
+  border-radius: 23%;
+  box-shadow: 0 0 0 1px var(--line), var(--shadow);
+}
+
+/* ---------------------------------------------------------------- Home */
+
+.home {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(40px, 8vh, 72px);
+  padding: 48px 20px 64px;
+}
+
+.wordmark {
+  font-size: clamp(3.4rem, 19vw, 10rem);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  /* Optical centring: the tight tracking leaves room on the right. */
+  padding-right: 0.06em;
+}
+
+.app-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px clamp(20px, 5vw, 44px);
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-list a {
+  display: flex;
+  width: 104px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.app-list img {
+  width: 88px;
+  height: 88px;
+  transition: transform var(--ease), box-shadow var(--ease);
+}
+
+.app-list a:hover img {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px var(--line), 0 22px 44px -20px rgb(31 26 20 / 0.55);
+}
+
+.app-list a:hover span {
+  color: var(--accent);
+}
+
+.app-list span {
+  transition: color var(--ease);
+}
+
+/* ------------------------------------------------------------ App pages */
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-block: 18px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 30px;
+  height: 30px;
+}
+
+.top a:not(.brand) {
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--ease);
+}
+
+.top a:not(.brand):hover {
+  color: var(--accent);
+}
+
+.top svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+/* Buttons: sand with an orange label, the leading one solid orange. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--ease), filter var(--ease);
+}
+
+.btn:hover {
+  background: var(--sand-hover);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn.primary:hover {
+  filter: brightness(1.08);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero {
+  padding: 40px 0 56px;
+  text-align: center;
+}
+
+.hero .icon {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 26px;
+}
+
+.hero h1 {
+  font-size: clamp(2.6rem, 8vw, 4.2rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+}
+
+.hero .lead {
+  max-width: 620px;
+  margin: 16px auto 30px;
+  font-size: 19px;
+}
+
+.hero .actions {
+  justify-content: center;
+}
+
+.hero .tag {
+  display: block;
+  margin-top: 16px;
+}
+
+/* Screenshots */
+
+.phones {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 4px 4px 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.phones img {
+  flex: 0 0 auto;
+  width: 230px;
+  height: auto;
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  scroll-snap-align: center;
+}
+
+.wide-shot {
+  width: 100%;
+  height: auto;
+  margin-top: 32px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.wide-shot.landscape {
+  max-width: 820px;
+  margin-inline: auto;
+  border-radius: 26px;
+}
+
+/* Sections */
+
+section {
+  padding: 72px 0 0;
+  scroll-margin-top: 8px;
+}
+
+section > h2 {
+  margin-bottom: 28px;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.card h3 {
+  font-size: 19px;
+}
+
+.card .actions {
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+/* A short list of what a smaller app does. */
+
+.points {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.points li + li {
+  margin-top: 8px;
+}
+
+.points li::marker {
+  color: var(--accent);
+}
+
+/* The iPhone source: text on the left, one button per store on the right. */
+
+.card.source {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 16px;
+  scroll-margin-top: 24px;
+}
+
+.card.source > div:first-child {
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card.source .actions {
+  flex: 1 1 auto;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.card.source .btn {
+  flex: 1 1 auto;
+}
+
+section > h2 + .card.source {
+  margin-top: 0;
+}
+
+.tag {
+  color: var(--ink-3);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.small {
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+.small a,
+.note a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.note {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Footer */
+
+footer.wrap {
+  margin-top: 88px;
+  padding-top: 28px;
+  padding-bottom: 40px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 15px;
+}
+
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-bottom: 10px;
+}
+
+footer a {
+  color: var(--ink-2);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--ease);
+}
+
+footer a:hover,
+footer a[aria-current='page'] {
+  color: var(--accent);
+}
+
+/* Not found */
+
+.lost {
+  display: grid;
+  min-height: 80vh;
+  place-content: center;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+
+@media (max-width: 640px) {
+  .top {
+    gap: 14px;
+  }
+  .top a:not(.brand) {
+    font-size: 15px;
+  }
+  .hero {
+    padding-top: 24px;
+  }
+  .phones {
+    justify-content: flex-start;
+  }
+  .phones img {
+    width: 200px;
+  }
+  .app-list {
+    gap: 26px 18px;
+  }
+  .app-list a {
+    width: 96px;
+  }
+  .app-list img {
+    width: 76px;
+    height: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+/* Four download cards side by side on a computer. */
+
+.grid.four {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.points a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* An app's download card: the button keeps a sensible width on a computer. */
+
+.card.get .actions {
+  justify-content: flex-end;
+}
+
+.card.get .btn {
+  flex: 0 1 280px;
+}

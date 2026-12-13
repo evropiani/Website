@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+node_modules/
+.env
+.env.*
+
+# Signing keys and credentials: never commit (see CLAUDE.md)
+*.p12
+*.jks
+*.keystore
+*.p8
+*.pem
+*.mobileprovision
