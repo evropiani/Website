@@ -15,6 +15,7 @@ node_modules/
 *.pem
 *.mobileprovision
 
-# Copied in at deploy time by scripts/copies.mjs
+# Put in at deploy time: copies (scripts/copies.mjs) and Kultr's web player
 site/apps.json
 site/announcements.json
+site/KultrWeb/

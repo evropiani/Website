@@ -1,12 +1,13 @@
 name: Deploy the website
 
 # Publishes site/ to GitHub Pages on every push to main. The site is plain
-# HTML and CSS, so there is no build: check the links, copy in the iPhone
-# source and the announcements (scripts/copies.mjs), upload, deploy.
+# HTML and CSS: check the links, copy in the iPhone source and the
+# announcements (scripts/copies.mjs), build Kultr's web player from the
+# Kultr repository into KultrWeb/, upload, deploy.
 #
-# Every half hour it also looks whether the source gist or kultr.cc's
-# announcements changed, and deploys only then, so evropiani.com/apps.json
-# and evropiani.com/announcements.json follow within about half an hour.
+# Every half hour it also looks whether the source gist, kultr.cc's
+# announcements or Kultr's main branch changed, and deploys only then, so
+# all three follow within about half an hour.
 
 on:
   push:
@@ -32,9 +33,9 @@ jobs:
   build:
     name: Check and package
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     outputs:
-      deploy: ${{ steps.copies.outputs.deploy }}
+      deploy: ${{ steps.decide.outputs.deploy }}
     steps:
       - uses: actions/checkout@v4
 
@@ -71,11 +72,86 @@ jobs:
         if: steps.on.outputs.on == 'true'
         env:
           LIVE: ${{ steps.pages.outputs.base_url }}
-          EVENT: ${{ github.event_name }}
         run: node scripts/copies.mjs
 
+      - name: Has Kultr's web player changed?
+        id: kultr
+        if: steps.on.outputs.on == 'true'
+        env:
+          LIVE: ${{ steps.pages.outputs.base_url }}
+          BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          # The player is Kultr's main branch, the same as web.kultr.cc.
+          # KultrWeb/build.txt on the live site says which commit it is.
+          SHA="$(git ls-remote https://github.com/evropiani/Kultr.git refs/heads/main | cut -f1)"
+          if [ -z "$SHA" ]; then
+            echo "::error::Could not read Kultr's main branch."
+            exit 1
+          fi
+          LIVE_SHA="$(curl -fsS "${LIVE%/}/KultrWeb/build.txt?t=$(date +%s)" 2>/dev/null | head -c 40 || true)"
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "base=${BASE%/}/KultrWeb/" >> "$GITHUB_OUTPUT"
+          if [ "$SHA" = "$LIVE_SHA" ]; then
+            echo "The live player is Kultr ${SHA:0:7}."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Kultr's main is ${SHA:0:7}, the live player ${LIVE_SHA:0:7}."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy this time?
+        id: decide
+        if: steps.on.outputs.on == 'true'
+        env:
+          EVENT: ${{ github.event_name }}
+          COPIES: ${{ steps.copies.outputs.changed }}
+          KULTR: ${{ steps.kultr.outputs.changed }}
+        run: |
+          if [ "$EVENT" != "schedule" ] || [ "$COPIES" = "true" ] || [ "$KULTR" = "true" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Nothing changed; no deploy."
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A deploy replaces the whole site, so the player is in every one; a
+      # build of the same Kultr commit comes from the cache.
+      - uses: actions/cache@v4
+        id: player
+        if: steps.decide.outputs.deploy == 'true'
+        with:
+          path: _player
+          key: kultr-web-${{ steps.kultr.outputs.sha }}-${{ hashFiles('.github/workflows/pages.yml') }}
+
+      - uses: actions/checkout@v4
+        if: steps.decide.outputs.deploy == 'true' && steps.player.outputs.cache-hit != 'true'
+        with:
+          repository: evropiani/Kultr
+          ref: ${{ steps.kultr.outputs.sha }}
+          path: _kultr
+          persist-credentials: false
+
+      - name: Build Kultr's web player
+        if: steps.decide.outputs.deploy == 'true' && steps.player.outputs.cache-hit != 'true'
+        working-directory: _kultr
+        env:
+          KULTR_BASE: ${{ steps.kultr.outputs.base }}
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:only
+          mv dist ../_player
+
+      - name: Put the player into KultrWeb/
+        if: steps.decide.outputs.deploy == 'true'
+        env:
+          SHA: ${{ steps.kultr.outputs.sha }}
+        run: |
+          rm -rf site/KultrWeb
+          cp -R _player site/KultrWeb
+          echo "$SHA" > site/KultrWeb/build.txt
+
       - uses: actions/upload-pages-artifact@v3
-        if: steps.copies.outputs.deploy == 'true'
+        if: steps.decide.outputs.deploy == 'true'
         with:
           path: site
 
@@ -86,7 +162,7 @@ jobs:
         run: |
           # GitHub switches off a timer after 60 days without a commit, and
           # this repository can go that long. Turning the workflow on again
-          # keeps the copies following the gist and kultr.cc.
+          # keeps the copies and the player following their originals.
           gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/enable" \
             || echo "::warning::Could not keep the timer on."
 

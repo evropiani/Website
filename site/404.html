@@ -12,8 +12,10 @@
       // real page (addresses are case-sensitive here), and load this page's
       // style from the start of the site. The links are added here rather than
       // written below so the browser doesn't fetch them from the wrong place.
+      // Kultr's web player under KultrWeb/ is one page that reads its own
+      // address, so any address inside it gets that page instead.
       (function () {
-        var apps = ['Kultr', 'Kinema', 'KTube', 'KSocial', 'Klean'];
+        var apps = ['Kultr', 'Kinema', 'KTube', 'KSocial', 'Klean', 'KultrWeb'];
         var parts = location.pathname.split('/');
         var depth = /\.github\.io$/.test(location.hostname) ? 2 : 1;
         var base = parts.slice(0, depth).join('/') + '/';
@@ -27,16 +29,35 @@
             return;
           }
         }
-        var head = document.head;
-        var tag = document.createElement('base');
-        tag.href = base;
-        head.appendChild(tag);
-        [['icon', 'favicon.png'], ['stylesheet', 'assets/site.css']].forEach(function (link) {
-          var el = document.createElement('link');
-          el.rel = link[0];
-          el.href = link[1];
-          head.appendChild(el);
-        });
+        var root = document.documentElement;
+        function notFound() {
+          root.style.visibility = '';
+          var head = document.head;
+          var tag = document.createElement('base');
+          tag.href = base;
+          head.appendChild(tag);
+          [['icon', 'favicon.png'], ['stylesheet', 'assets/site.css']].forEach(function (link) {
+            var el = document.createElement('link');
+            el.rel = link[0];
+            el.href = link[1];
+            head.appendChild(el);
+          });
+        }
+        if (rest[0] !== 'KultrWeb') return notFound();
+        root.style.visibility = 'hidden';
+        var player = base + 'KultrWeb/';
+        fetch(player + 'index.html')
+          .then(function (response) {
+            if (!response.ok) throw new Error(response.status);
+            return response.text();
+          })
+          .then(function (html) {
+            // Its own files are named from KultrWeb/, as when it opens there.
+            document.open();
+            document.write(html.replace(/<head>/i, '<head><base href=' + JSON.stringify(player) + ' />'));
+            document.close();
+          })
+          .catch(notFound);
       })();
     </script>
   </head>

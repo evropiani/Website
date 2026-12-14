@@ -70,6 +70,11 @@ These apply to every evropiani repository, public or private.
   `scripts/copies.mjs` copies them in at deploy time from the source gist and
   from kultr.cc, and the workflow's half-hourly timer redeploys when either
   changed. Edit announcements in Kultr_Website, not here.
+- `KultrWeb/` is Kultr's web player (owner's wish, 2026-12-14), not in git
+  either: every deploy builds the Kultr repository's `main` with
+  `KULTR_BASE=<base>/KultrWeb/`, and the timer redeploys when that branch
+  moves. `404.html` serves the player for any address under `KultrWeb/`. It
+  is not on the home page; the Kultr page's browser buttons open it.
 - A new app: a folder with an `index.html` like the short pages, its icon
   in `site/assets/img/apps/`, a tile on the home page, a link in every
   page's footer, and an Obtainium button on the home page if it has an

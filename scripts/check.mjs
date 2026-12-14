@@ -4,11 +4,14 @@ import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname, relative } from 'node:path';
 
 const SITE = 'site';
+// Kultr's web player, built into site/KultrWeb/ by the deploy, not kept here.
+const PLAYER = 'KultrWeb';
 const problems = [];
 
 function pages(dir) {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
+    if (path === join(SITE, PLAYER)) return [];
     if (statSync(path).isDirectory()) return pages(path);
     return name.endsWith('.html') ? [path] : [];
   });
@@ -37,6 +40,7 @@ for (const file of all) {
       continue;
     }
     let target = join(from, path);
+    if (relative(SITE, target).split(/[\\/]/)[0] === PLAYER) continue;
     if (path.endsWith('/') || path === '.' || path === '..') target = join(target, 'index.html');
     if (!existsSync(target)) problems.push(`${page}: missing file ${ref}`);
   }
@@ -68,7 +72,7 @@ for (const file of [...all, join(SITE, 'sitemap.xml')]) {
 // Every app folder has a page, and the home page links to each of them.
 const home = readFileSync(join(SITE, 'index.html'), 'utf8');
 for (const name of readdirSync(SITE)) {
-  if (!statSync(join(SITE, name)).isDirectory() || name === 'assets') continue;
+  if (!statSync(join(SITE, name)).isDirectory() || name === 'assets' || name === PLAYER) continue;
   if (!existsSync(join(SITE, name, 'index.html'))) problems.push(`${name}/ has no index.html`);
   if (!home.includes(`href="${name}/"`)) problems.push(`index.html: no link to ${name}/`);
 }

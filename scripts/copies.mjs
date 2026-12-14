@@ -13,9 +13,7 @@
 // Run with: node scripts/copies.mjs
 //   LIVE   the address the site is live at now (from actions/configure-pages);
 //          used to keep the live copy, and to tell whether anything changed
-//   EVENT  the workflow's event; on "schedule" the site is only deployed when
-//          a copy changed
-// Writes deploy=true|false to $GITHUB_OUTPUT when it is set.
+// Writes changed=true|false to $GITHUB_OUTPUT when it is set.
 import { writeFileSync, appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -38,7 +36,6 @@ const COPIES = [
 ];
 
 const live = (process.env.LIVE || '').replace(/\/+$/, '');
-const scheduled = process.env.EVENT === 'schedule';
 
 // Each read asks past the caches in front of GitHub, which keep a file for
 // up to ten minutes.
@@ -95,6 +92,4 @@ for (const copy of COPIES) {
 }
 
 if (failed) process.exit(1);
-const deploy = !scheduled || changed;
-console.log(deploy ? 'Deploying.' : 'Nothing changed; no deploy.');
-if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `deploy=${deploy}\n`);
+if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed}\n`);
