@@ -55,6 +55,12 @@ jobs:
           # This workflow's token can't turn Pages on; the owner does it once.
           if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
             echo "on=true" >> "$GITHUB_OUTPUT"
+            # For the log: the address and its certificate, and GitHub's own
+            # check of the address with and without www.
+            gh api "repos/$GITHUB_REPOSITORY/pages" \
+              --jq '{cname, https_enforced, certificate: .https_certificate}' || true
+            gh api "repos/$GITHUB_REPOSITORY/pages/health" \
+              --jq '{domain: .domain | {host, is_valid, reason, responds_to_https, enforces_https}, www: .alt_domain | {host, is_valid, reason, responds_to_https, has_cname_record, is_cname_to_github_user_domain}}' || true
           elif [ "$EVENT" = "schedule" ]; then
             echo "::notice::GitHub Pages isn't on yet, so there is nothing to keep up to date."
             echo "on=false" >> "$GITHUB_OUTPUT"
