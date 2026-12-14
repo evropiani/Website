@@ -139,6 +139,18 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npm run build:only
+          # Kultr names its icons from the page ("./favicon.png") so the
+          # desktop app can open it as a file. A browser resolves that against
+          # the address it is on: deeper inside the player it misses, and the
+          # browser shows this site's own icon instead. Name them from
+          # KultrWeb/ here.
+          sed -i -E "s#(href|src)=\"\./#\1=\"${KULTR_BASE}#g" dist/index.html
+          grep -q "rel=\"icon\"[^>]*href=\"${KULTR_BASE}favicon.png\"" dist/index.html \
+            || { echo "::error::Could not find Kultr's favicon link in index.html."; exit 1; }
+          if grep -q '="\./' dist/index.html; then
+            echo "::error::index.html still has links from the page's own address."
+            exit 1
+          fi
           mv dist ../_player
 
       - name: Put the player into KultrWeb/
