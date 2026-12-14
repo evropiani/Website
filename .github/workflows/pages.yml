@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
   schedule:
     # A few minutes after the source's own timer in Kultr_iOS (7,37).
-    - cron: "22,52 * * * *"
+    - cron: "20,50 * * * *"
 
 permissions:
   contents: read
