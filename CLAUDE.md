@@ -79,6 +79,17 @@ These apply to every evropiani repository, public or private.
   in `site/assets/img/apps/`, a tile on the home page, a link in every
   page's footer, and an Obtainium button on the home page if it has an
   Android app.
+- On a computer, resting the mouse on a home page icon shows that app's
+  phone screenshots in one small card above it (the owner's wish,
+  2026-12-18): it glides between icons, and slides along when an app has
+  more than three. CSS only (`:has()` in `site.css`, "Screenshot peek"),
+  not on phones or windows under 960px. Kultr, Kinema and KSocial have a
+  strip; KTube has none on purpose (its screenshots show other people's
+  videos and download buttons), Klean has no screenshots. The thumbnails
+  (192px wide) are in `site/assets/img/peek/`, made from each app's
+  `docs/screenshots/`. To give an app one: a strip in `.peek` (the first
+  three pictures again at the end) and its `href` in the two `:has()`
+  rules.
 - The store buttons are the black badges with each store's logo
   (`site/assets/img/stores/`), the same on every page, and always in the
   order FlareStore, AltStore, SideStore, then Obtainium.

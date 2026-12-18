@@ -249,11 +249,16 @@ ul {
   padding-right: 0.06em;
 }
 
+.apps {
+  --gap: clamp(20px, 5vw, 44px);
+  position: relative;
+}
+
 .app-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 28px clamp(20px, 5vw, 44px);
+  gap: 28px var(--gap);
   max-width: 720px;
   margin: 0;
   padding: 0;
@@ -844,6 +849,152 @@ footer nav + nav {
   .wordmark,
   .app-list li {
     animation: none;
+  }
+}
+
+/* Screenshot peek (owner's wish, 2026-12-18). On a computer, resting the
+   mouse on an app that has screenshots shows three of them in a small card
+   above its icon; with more than three they slide along one at a time. One
+   card serves every app: it glides from icon to icon and swaps its pictures,
+   so it doesn't blink. CSS only (:has), no script. Phones and narrow
+   windows never see it; apps without a strip in the card only lift. */
+
+.peek {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 960px) and (min-height: 600px) {
+  /* Each link reaches into half of the gap on either side, so the mouse
+     goes straight from one app to the next and the card never lets go. */
+  .apps .app-list a {
+    width: calc(104px + var(--gap));
+    margin-inline: calc(var(--gap) / -2);
+  }
+
+  .peek {
+    --shot: 96px;
+    --shot-gap: 8px;
+    --pad: 10px;
+    position: absolute;
+    z-index: 2;
+    bottom: calc(100% + 18px);
+    /* The middle of the first app; --i moves it to the app under the mouse
+       (each app is 104px wide, then the gap). */
+    left: 52px;
+    display: block;
+    width: calc(3 * var(--shot) + 2 * var(--shot-gap) + 2 * var(--pad));
+    padding: var(--pad);
+    border-radius: 20px;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line), 0 26px 50px -22px rgb(31 26 20 / 0.5);
+    pointer-events: none;
+    opacity: 0;
+    translate: calc(-50% + var(--i, 0) * (104px + var(--gap))) 0;
+    transform: translateY(6px) scale(0.97);
+    transform-origin: 50% 100%;
+    /* Leaving: fade out quickly where it is, and only move once hidden. */
+    transition: opacity 0.14s ease 0.04s, transform 0.14s ease 0.04s, translate 0s linear 0.4s;
+  }
+
+  /* The small pointer under the card, at the icon. */
+  .peek::after {
+    content: '';
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    width: 14px;
+    height: 14px;
+    margin-left: -7px;
+    border: solid var(--line);
+    border-width: 0 1px 1px 0;
+    border-bottom-right-radius: 3px;
+    background: var(--paper);
+    transform: rotate(45deg);
+  }
+
+  .apps:has(li:nth-child(2) > a:hover) { --i: 1; }
+  .apps:has(li:nth-child(3) > a:hover) { --i: 2; }
+  .apps:has(li:nth-child(4) > a:hover) { --i: 3; }
+  .apps:has(li:nth-child(5) > a:hover) { --i: 4; }
+  .apps:has(li:nth-child(6) > a:hover) { --i: 5; }
+
+  /* Arriving: a quarter second's rest on the icon first; between apps the
+     card is already open and only glides. */
+  .apps:has(a:is([href="Kultr/"], [href="Kinema/"], [href="KSocial/"]):hover) .peek {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease 0.25s, transform 0.2s ease 0.25s, translate 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  .peek-view {
+    position: relative;
+    height: calc(var(--shot) * 417 / 192);
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .peek-shots {
+    --step: calc(var(--shot) + var(--shot-gap));
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: var(--shot-gap);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    animation: none 0s cubic-bezier(0.5, 0, 0.2, 1) infinite paused;
+  }
+
+  .peek-shots img {
+    flex: none;
+    width: var(--shot);
+    height: auto;
+    border-radius: 12px;
+    outline: 1px solid var(--line);
+    outline-offset: -1px;
+  }
+
+  .peek-shots[data-shots='4'] {
+    animation-name: peek-4;
+    animation-duration: 10s;
+  }
+
+  .peek-shots[data-shots='5'] {
+    animation-name: peek-5;
+    animation-duration: 12.5s;
+  }
+
+  .apps:has([href="Kultr/"]:hover) .peek-shots.kultr,
+  .apps:has([href="Kinema/"]:hover) .peek-shots.kinema,
+  .apps:has([href="KSocial/"]:hover) .peek-shots.ksocial {
+    opacity: 1;
+    animation-play-state: running;
+  }
+}
+
+/* Rest, then one screenshot along; the last step lands on the copies of the
+   first three, which look the same as the start, so the loop doesn't jump. */
+
+@keyframes peek-4 {
+  0%, 18% { translate: 0; }
+  25%, 43% { translate: calc(-1 * var(--step)); }
+  50%, 68% { translate: calc(-2 * var(--step)); }
+  75%, 93% { translate: calc(-3 * var(--step)); }
+  100% { translate: calc(-4 * var(--step)); }
+}
+
+@keyframes peek-5 {
+  0%, 14.4% { translate: 0; }
+  20%, 34.4% { translate: calc(-1 * var(--step)); }
+  40%, 54.4% { translate: calc(-2 * var(--step)); }
+  60%, 74.4% { translate: calc(-3 * var(--step)); }
+  80%, 94.4% { translate: calc(-4 * var(--step)); }
+  100% { translate: calc(-5 * var(--step)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peek-shots {
+    animation: none !important;
   }
 }
 
