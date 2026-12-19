@@ -1,0 +1,38 @@
+name: diag-mercury
+on:
+  push:
+    branches: [claude/project-thread-m8tnmd]
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read Mercury's source fields
+        shell: python3 {0}
+        run: |
+          import json, urllib.request, collections
+          req = urllib.request.Request("https://mercuryrepo.dev/repo.json", headers={"User-Agent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)"})
+          raw = urllib.request.urlopen(req, timeout=120).read()
+          print("bytes", len(raw))
+          d = json.loads(raw)
+          print("TOP-LEVEL KEYS IN ORDER:", list(d.keys()))
+          for k, v in d.items():
+              if k in ("apps", "news"):
+                  print(f"{k}: [{len(v)} items]")
+              else:
+                  print(f"{k}: {json.dumps(v, ensure_ascii=False)[:3000]}")
+          news = d.get("news") or []
+          if news:
+              print("FIRST NEWS:", json.dumps(news[0], ensure_ascii=False)[:1500])
+          apps = d.get("apps") or []
+          c = collections.Counter(k for a in apps for k in a)
+          print("APP KEYS (count):", c.most_common())
+          vc = collections.Counter(k for a in apps for v in (a.get("versions") or []) for k in v)
+          print("VERSION KEYS (count):", vc.most_common())
+          for k, n in c.items():
+              if n < len(apps):
+                  ex = next(a[k] for a in apps if k in a)
+                  print(f"example {k}: {json.dumps(ex, ensure_ascii=False)[:400]}")
+          for a in apps[:3]:
+              print("APP:", json.dumps({k: v for k, v in a.items() if k not in ("versions", "localizedDescription", "appPermissions", "screenshots", "screenshotURLs")}, ensure_ascii=False)[:1500])
+          print("APP tintColor top:", collections.Counter(a.get("tintColor") for a in apps).most_common(8))
