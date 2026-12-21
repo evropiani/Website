@@ -547,6 +547,11 @@ section > h2 + .card.source {
   text-align: center;
 }
 
+.spot-text .small {
+  margin-top: 14px;
+  font-size: 15px;
+}
+
 /* Footer */
 
 footer.wrap {
