@@ -121,7 +121,8 @@ ul {
   padding: 56px 0;
 }
 
-/* Update buttons at the very bottom of the home page. */
+/* The very bottom of the home page: a line with "Download" in it. A click
+   moves it up and shows the store badges under it. */
 
 .updates {
   display: flex;
@@ -129,10 +130,54 @@ ul {
   max-width: 820px;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
-  padding: 28px 0 36px;
-  border-top: 1px solid var(--line);
+  padding: 0 0 36px;
   text-align: center;
+}
+
+.updates-line {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 700 11px/1 var(--font);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.updates-line::before,
+.updates-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.updates-line:hover {
+  color: var(--accent);
+}
+
+.updates-fold {
+  display: grid;
+  width: 100%;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: grid-template-rows 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.25s ease, visibility 0s linear 0.4s;
+}
+
+[aria-expanded='true'] + .updates-fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+  transition: grid-template-rows 0.4s cubic-bezier(0.3, 0.7, 0.2, 1), opacity 0.3s ease 0.08s, visibility 0s;
 }
 
 .updates-row {
@@ -140,6 +185,18 @@ ul {
   flex-wrap: wrap;
   justify-content: center;
   gap: 20px 48px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Room inside the fold, so the badges' shadow isn't cut off. */
+
+.updates-group {
+  margin-top: 8px;
+}
+
+.updates-group:last-child {
+  margin-bottom: 22px;
 }
 
 .updates-group {
@@ -243,25 +300,25 @@ ul {
 /* The home page's badges are smaller than the ones on the app pages. */
 
 .updates .badge {
-  min-width: 132px;
-  height: 44px;
+  min-width: 124px;
+  height: 40px;
   gap: 8px;
-  padding: 0 14px 0 11px;
-  border-radius: 10px;
+  padding: 0 13px 0 10px;
+  border-radius: 9px;
 }
 
 .updates .badge img {
-  width: 25px;
-  height: 25px;
+  width: 23px;
+  height: 23px;
   border-radius: 6px;
 }
 
 .updates .badge span {
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .updates .badge small {
-  font-size: 8.5px;
+  font-size: 8px;
 }
 
 .apps {
@@ -855,6 +912,10 @@ footer nav + nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .updates-fold,
+  [aria-expanded='true'] + .updates-fold {
+    transition: none;
+  }
   .wordmark,
   .app-list li {
     animation: none;

@@ -48,13 +48,15 @@ These apply to every evropiani repository, public or private.
 - The evropiani website: `site/` is published as it is by
   `.github/workflows/pages.yml` on every push to `main`. Plain HTML and CSS,
   no build step, no web fonts, no third-party requests; the only scripts
-  are the address fix in `404.html` and the opening in `index.html`.
+  are the address fix in `404.html`, and the opening and the "Download" line
+  in `index.html`.
 - The home page is only the word "evropiani" and the app icons with their
-  names (the owner's wish), and at the very bottom the update buttons: the
-  iPhone source for FlareStore, AltStore and SideStore, and one Obtainium
-  button per Android app (an Obtainium link adds one app), and under them
-  only the Discord logo with @evropiani (no explanation text, the owner's
-  wish). Each app has its
+  names (the owner's wish), and at the very bottom a line with "Download" in
+  it, and under it only the Discord logo with @evropiani (no explanation
+  text, the owner's wish). A click on the line moves it up and shows the
+  update buttons: the iPhone source for FlareStore, AltStore and SideStore,
+  and one Obtainium button per Android app (an Obtainium link adds one app).
+  They are smaller there than on the app pages. Each app has its
   own folder (`site/Kultr/`,
   `site/Kinema/`, …), so its address is `/Kultr/` and so on. Kultr and Kinema
   get detailed pages (a hero with a big screenshot, then spotlights that
@@ -63,6 +65,11 @@ These apply to every evropiani repository, public or private.
 - The word on the home page is an inline SVG in the logo's look (the owner's
   wish, 2026-12-22): an orange outline, every corner rounded, and its "e" is
   the logo's own.
+- The app icons on the home page are plain drawings without a tile, black
+  (cream in dark mode) and orange only under the mouse, because an orange
+  word and orange icons were too much orange (the owner's wish, 2026-12-22).
+  They are masks: the icon's lines on transparent, 256px, in
+  `site/assets/img/apps/lines/`. The app pages keep the real icons.
 - The home page opens with a two-second animation (the owner's wish,
   2026-12-22): that "e" draws itself big in the middle, rests a moment, the
   other letters slide out of it, and the word goes to its place as the icons
@@ -86,7 +93,8 @@ These apply to every evropiani repository, public or private.
   moves. `404.html` serves the player for any address under `KultrWeb/`. It
   is not on the home page; the Kultr page's browser buttons open it.
 - A new app: a folder with an `index.html` like the short pages, its icon
-  in `site/assets/img/apps/`, a tile on the home page, a link in every
+  in `site/assets/img/apps/` and its lines in `lines/` there, a link with the
+  drawing on the home page, a link in every
   page's footer, and an Obtainium button on the home page if it has an
   Android app.
 - On a computer, resting the mouse on a home page icon shows that app's

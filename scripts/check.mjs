@@ -26,6 +26,7 @@ for (const file of all) {
   const from = page === '404.html' ? SITE : dirname(file);
   const refs = [
     ...[...html.matchAll(/\s(?:href|src)="([^"]+)"/g)].map((m) => m[1]),
+    ...[...html.matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]),
     ...[...html.matchAll(/\ssrcset="([^"]+)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(/\s+/)[0])),
   ];
   for (const ref of refs) {
