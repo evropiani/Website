@@ -17,13 +17,35 @@
     <meta property="og:image" content="https://evropiani.com/apple-touch-icon.png" />
     <meta property="og:site_name" content="evropiani" />
     <link rel="stylesheet" href="assets/site.css" />
-    <!-- The opening: the logo's "e" draws itself in the middle, opens into
-         "evropiani", and the word goes to its place as the apps come in. It
-         plays once per visit and not when coming back from an app's page, and
-         without JavaScript or with reduced motion the page is simply there.
-         Its style and script stay in this file, so a browser never pairs one
-         with an older copy of the other. -->
+    <!-- The word and the opening. The word is drawn in the logo's outline, its
+         "e" is the logo itself. On opening the page that "e" draws itself big
+         in the middle, the other letters follow, and the word goes to its
+         place as the apps come in. It plays once per visit and not when coming
+         back from an app's page; without JavaScript or with reduced motion the
+         page is simply there. Style and script stay in this file, so a browser
+         never pairs one with an older copy of the other. -->
     <style>
+      :root {
+        --ember: #e8590c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --ember: #ff7a3d;
+        }
+      }
+      .wordmark svg,
+      .intro-stage svg {
+        overflow: visible;
+        fill: none;
+        stroke: var(--ember);
+        stroke-width: 8.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .wordmark svg {
+        width: clamp(227px, 80vw, 690px);
+      }
+
       /* In place of the usual rise. */
       .opened .wordmark,
       .opened .app-list li {
@@ -35,46 +57,17 @@
         opacity: 0;
       }
       .intro-stage {
-        --ember: #e8590c;
         position: fixed;
         z-index: 10;
         inset: 0;
         overflow: hidden;
-        color: var(--ember);
         cursor: default;
-        user-select: none;
-        -webkit-user-select: none;
         -webkit-tap-highlight-color: transparent;
       }
-      @media (prefers-color-scheme: dark) {
-        .intro-stage {
-          --ember: #ff7a3d;
-        }
-      }
-      .intro-stage div,
-      .intro-stage svg,
-      .intro-stage span {
+      .intro-stage svg {
         position: absolute;
-        top: 0;
-        left: 0;
         max-width: none;
         transform-origin: 0 0;
-      }
-      .intro-stage div {
-        width: 100%;
-        height: 100%;
-      }
-      .intro-stage svg {
-        overflow: visible;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 8.7;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .intro-stage span {
-        padding: 0;
-        white-space: pre;
       }
     </style>
     <script>
@@ -97,7 +90,19 @@
   <body>
     <main class="home">
       <div class="home-main">
-        <h1 class="wordmark">evropiani</h1>
+        <h1 class="wordmark">
+          <svg viewBox="0 -59 1007 239" role="img" aria-label="evropiani">
+            <path d="M41.8 78.7H105.2C114 78.7 119.6 71.2 119.3 61.6C118.5 28.8 97.3 4.7 63.5 4.3C39.6 4.1 19.6 15.7 10 38.1C-0.9 63.6 3.4 100 25.8 118.8C46.4 136 78.9 136.7 101.2 122.4C105 120 109.8 116.5 112 112.5C114.1 108.7 114.3 104 112.3 100.1C110.9 97.3 108.6 95.1 105.6 93.9C93.1 88.9 88.7 103.4 70.8 105.8C66.9 106.3 62.6 106.2 58.7 105.4C52.6 104 47.3 100.9 43.3 96.1C40.6 93 38.5 89.3 37.3 85.2C36.3 81.6 38 78.7 41.8 78.7ZM41 56.4H81C85.3 56.4 88.2 52.4 86.7 47.5C83.4 37 74.5 30.6 63.5 30.6C52 30.6 42.4 36.5 37.9 47C35.4 52.7 37.4 56.4 41 56.4Z" />
+            <path d="M162.6 115.3C164.5 119.6 166.2 123.2 169.7 126.6C178.1 134.4 192.7 134.4 200.7 126.4C202.6 124.5 204.1 122.2 205.3 119.9C207.4 115.8 210.2 108.8 212.2 104.3C216.9 93.8 221.5 83.3 226.1 72.7C230.7 62.5 235.2 52.3 239.7 42.1C241.5 37.9 244.9 30.9 246.3 26.9C247.2 24.4 247.7 21.8 247.6 19.1C247.3 11 241.9 5.5 233.7 5C229.1 4.7 223.7 5.5 220 8.5C218 10.1 216.4 12.5 215.1 14.8C212.1 20.1 204.9 38.7 202.1 45.6C200.7 49.2 199.2 52.7 197.8 56.3C195.7 61.3 194.5 66.4 188.7 68C186.9 68.4 185.1 68.4 183.3 67.9C181.2 67.3 179.4 66 178.1 64.3C175.2 60.4 162.2 22.4 157.7 14.3C156.5 12.1 155.1 10 153.1 8.4C149.1 5.1 143.4 4.6 138.4 5.1C130.5 5.8 124.1 9.8 123.3 18.2C123 21.2 123.6 24.2 124.5 27.1C126.4 32.9 133.6 48.5 136.5 55.1C145.2 75.2 153.8 95.2 162.6 115.3Z" />
+            <path d="M265.7 127.2C273.4 135.1 297.2 136.2 299.2 116C299.5 112.9 299.4 107.8 299.4 104.5C299.4 95.7 299.4 86.8 299.4 78C299.4 73.7 299.2 68.2 299.4 64C299.6 62 299.8 60 300.2 58C302.9 45.4 312 40 324.2 38.2C332.9 36.9 344.3 38.1 347.8 27.2C348.7 24.4 348.7 21.3 348.5 18.3C347.9 9.3 344.6 3.9 334.8 4.4C327.7 4.8 320 6.7 313.8 10.2C312 11.3 310 12.8 308.2 13.5C306.2 14.3 304 14.7 301.8 14.4C299.8 14.2 297.9 13.6 296.2 12.5C293.8 11 292.8 9.1 290.1 7.5C283.9 3.8 273.1 4 267.2 8.4C263.9 11 262.1 14.4 261.3 18.5C260.9 20.2 260.8 21.7 260.7 23.5C260.5 32.3 260.5 113.8 261.1 117.5C261.6 121.1 263 124.5 265.7 127.2Z" />
+            <path d="M368.7 115.5C379.6 126.4 394.1 131.5 409.3 132.6C450.5 135.7 481 112.8 481.8 70.2C482.1 52 477.4 34.8 464.1 21.8C450.7 8.7 432.7 4.1 414.4 4.4C372.5 5.2 348.3 33.6 351.3 75C352.4 90.3 357.7 104.6 368.7 115.5ZM397.7 96.7C395.1 93.9 393.3 90.8 392 87.3C389.8 81.3 389.2 74.3 389.2 68C389.3 49.7 395.9 32.2 417.2 32.8C424.2 33 430.3 35.3 435.2 40.4C437.7 43.1 439.4 45.9 440.7 49.3C442.9 55 443.6 61.6 443.6 67.6C443.8 85.8 437 105.1 415.6 104.5C408.5 104.3 402.5 101.8 397.7 96.7Z" />
+            <path d="M500.9 172.8C506.7 178.4 518.6 178.9 525.3 175.2C533.6 170.7 533.7 162.3 533.7 154.2C533.7 150.9 533.7 147.5 533.7 144.2C533.7 141.8 533.6 139.6 534.2 137.3C535 134.5 536.7 132.1 539 130.4C541.5 128.5 544.7 127.6 547.9 127.9C553.5 128.4 558 132.8 571.7 132.9C612 133 627.8 97.5 625.6 61.8C624.4 41.8 616.7 22.1 598.8 11.4C585.4 3.5 566.8 2.1 552.5 8.2C548.8 9.7 544.3 13 541.4 13.7C532.5 16 529.5 9.5 524.6 7C518 3.6 506.8 4.1 501 9.5C498.2 12.3 496.7 15.8 496.1 19.7C495.9 21.2 495.8 22.6 495.8 24.1C495.6 32.8 495.8 42.3 495.8 51.1C495.8 69 495.8 86.8 495.8 104.6C495.8 116.8 495.8 129 495.8 141.1C495.8 146 495.5 158 496.1 162.1C496.6 166.2 497.9 169.9 500.9 172.8ZM541.5 96.5C538.9 93.7 537.2 90.6 535.9 87C533.9 81.3 533.2 74.7 533.2 68.7C533.1 50.2 540 32.1 561.6 32.8C568.6 33 574.7 35.5 579.5 40.7C581.9 43.4 583.6 46.3 584.8 49.7C587 55.3 587.6 61.9 587.7 68C587.8 86.3 581 105.4 559.3 104.5C552.3 104.2 546.3 101.7 541.5 96.5Z" />
+            <path d="M645.4 127C649.5 131.3 655.4 132.4 661.1 132.1C667.9 131.6 673.3 128.7 676.1 122.3C677.3 119.7 677.8 116.8 678 114C678.3 110.5 678.1 105.2 678.1 101.5C678.1 93.6 678.1 85.8 678.1 77.9C678.1 66.3 678.1 54.6 678.1 42.9C678.1 37.2 678.2 30.9 678.1 25.3C678.1 23.8 678 22.4 677.8 20.9C677.2 16.8 675.8 13 672.9 10.1C668.9 5.8 663 4.6 657.3 5C650.5 5.5 645.1 8.4 642.2 14.8C641.1 17.4 640.5 20.3 640.3 23.1C640.1 26.6 640.2 31.9 640.2 35.6C640.2 43.1 640.2 50.6 640.2 58.1C640.2 70 640.2 81.9 640.2 93.7C640.2 99.6 640.1 106 640.2 111.8C640.3 113.5 640.3 115 640.6 116.7C641.3 120.6 642.7 124.2 645.4 127ZM642.6 -21.1C651.4 -12.6 682.1 -11.3 680.8 -36C680.6 -40.6 679.2 -44.9 675.8 -48.2C667.1 -56.7 636.3 -57.8 637.5 -33.3C637.7 -28.6 639.1 -24.4 642.6 -21.1Z" />
+            <path d="M704.5 120.3C717.1 131.9 739.3 136.3 755.1 130.3C761.9 127.7 763.1 125.3 766.7 123.4C774.3 119.6 777.5 127 781.4 129.6C787.2 133.5 797.5 133.4 803.1 129C806 126.8 807.7 123.8 808.6 120.3C809.1 118.5 809.3 116.7 809.4 114.9C809.6 111.2 809.5 105.8 809.5 101.9C809.5 93.4 809.5 84.9 809.5 76.4C809.5 65.9 810 51.9 808.1 41.9C803.6 18.3 788 7.7 765.1 5.1C758.3 4.3 751 4.2 744.1 4.8C742.8 4.9 741.5 5 740.1 5.2C732.8 6.1 726.7 7.4 719.6 9.6C712.4 12 705 13.9 701.9 21.2C700.9 23.4 700.5 25.6 700.6 28C700.8 35.2 706 41.4 713.5 40.8C716.2 40.6 726.1 36.6 730.2 35.5C740.1 32.6 760.6 29.2 768.7 37.3C771.3 40 773.3 45.5 772.9 49.2C772.6 52.5 770.5 55.2 767.4 56.3C765.2 57.1 758.8 56.9 756 57C739.7 57.3 711.8 58.6 700 71C695.1 76.3 693 83.1 692.6 90.2C691.9 101.9 695.8 112.3 704.5 120.3ZM733.8 102.8C730.8 99.9 729.3 96.2 729.2 92.1C728.8 79.1 741.7 77.6 751.8 76.9C754.4 76.7 761 76.3 763.3 76.7C765.1 77 766.7 77.7 768.2 78.9C779.1 87.6 766.4 109.5 745.1 107.4C740.9 107 736.9 105.7 733.8 102.8Z" />
+            <path d="M830 127.3C834.3 131.8 840.8 132.8 846.7 132.3C852.6 131.8 857.8 129.6 860.7 124.1C861.8 121.9 862.4 119.4 862.7 116.9C863.1 113.5 863 107.6 863 103.9C863 95.3 862.5 61.4 863.4 55.4C864 52 865.1 48.6 866.9 45.6C870.4 39.6 876 35.8 882.7 34.4C886.7 33.6 891.7 33.5 895.6 34.6C907.7 37.9 908.1 50.3 908.1 60.6C908.1 64.1 908.1 67.6 908.1 71.1C908.1 82.3 908.1 93.4 908.1 104.6C908.1 110.1 907.7 116.9 909.6 121.9C911.5 126.7 915 129.9 919.9 131.4C925.1 133 932.6 132.7 937.4 130.1C946.5 125.2 946 115.8 946 107.2C946 102.5 946 97.9 946 93.2C946 83.9 946 74.5 946 65.2C946 58.9 946.2 52.5 945.6 46.2C943.9 27 936.4 10.6 916.1 5.8C906.7 3.6 895.1 3.9 885.9 6.9C883.2 7.8 880.6 8.9 878.1 10.2C874.4 12.3 872.2 14.4 867.6 14.4C865.4 14.5 863.3 13.9 861.4 12.9C858.3 11.3 857.4 9.2 854.3 7.4C847.8 3.6 836.2 4 830.4 9.5C827.6 12.1 826.1 15.4 825.5 19.1C825.2 20.6 825.1 22 825.1 23.5C824.9 28.1 825.1 33.4 825.1 38.1C825.1 47.6 825.1 57.1 825.1 66.6C825.1 76.7 825.1 86.9 825.1 97.1C825.1 101.7 824.8 113.2 825.3 117.1C825.9 120.9 827.2 124.5 830 127.3Z" />
+            <path d="M966.8 127C970.9 131.3 976.8 132.4 982.5 132.1C989.4 131.6 994.7 128.7 997.5 122.3C998.7 119.7 999.2 116.8 999.4 114C999.7 110.5 999.5 105.2 999.5 101.5C999.5 93.6 999.5 85.8 999.5 77.9C999.5 66.3 999.5 54.6 999.5 42.9C999.5 37.2 999.7 30.9 999.5 25.3C999.5 23.8 999.4 22.4 999.2 20.9C998.6 16.8 997.2 13 994.4 10.1C990.3 5.8 984.4 4.6 978.7 5C971.9 5.5 966.5 8.4 963.7 14.8C962.5 17.4 962 20.3 961.7 23.1C961.5 26.6 961.6 31.9 961.6 35.6C961.6 43.1 961.6 50.6 961.6 58.1C961.6 70 961.6 81.9 961.6 93.7C961.6 99.6 961.5 106 961.6 111.8C961.7 113.5 961.8 115 962 116.7C962.7 120.6 964.1 124.2 966.8 127ZM964 -21.1C972.9 -12.6 1003.6 -11.3 1002.2 -36C1002 -40.6 1000.6 -44.9 997.2 -48.2C988.5 -56.7 957.7 -57.8 958.9 -33.3C959.2 -28.6 960.6 -24.4 964 -21.1Z" />
+          </svg>
+        </h1>
         <div class="apps">
           <ul class="app-list" aria-label="Apps">
             <li><a href="Kultr/"><img class="icon" src="assets/img/apps/kultr.webp" alt="" width="88" height="88" /><span>Kultr</span></a></li>
@@ -185,17 +190,10 @@
         if (!root.classList.contains('intro')) return;
 
         // Milliseconds from the start.
-        const DRAW = 100; // the "e" draws itself
-        const FILL = 520; // and fills
-        const OPEN = 760; // it shrinks and the letters come out of it
-        const LAND = 1220; // the word goes to its place
-        const APPS = 1400; // the icons, one after the other
-
-        // The middle of the logo's line, 8.7 wide, traced from the logo.
-        const OUTLINE =
-          'M41.8 78.7H105.2C114 78.7 119.6 71.2 119.3 61.6C118.5 28.8 97.3 4.7 63.5 4.3C39.6 4.1 19.6 15.7 10 38.1C-0.9 63.6 3.4 100 25.8 118.8C46.4 136 78.9 136.7 101.2 122.4C105 120 109.8 116.5 112 112.5C114.1 108.7 114.3 104 112.3 100.1C110.9 97.3 108.6 95.1 105.6 93.9C93.1 88.9 88.7 103.4 70.8 105.8C66.9 106.3 62.6 106.2 58.7 105.4C52.6 104 47.3 100.9 43.3 96.1C40.6 93 38.5 89.3 37.3 85.2C36.3 81.6 38 78.7 41.8 78.7Z';
-        const EYE =
-          'M41 56.4H81C85.3 56.4 88.2 52.4 86.7 47.5C83.4 37 74.5 30.6 63.5 30.6C52 30.6 42.4 36.5 37.9 47C35.4 52.7 37.4 56.4 41 56.4Z';
+        const DRAW = 100; // the "e" draws itself, done at 540
+        const OPEN = 900; // it shrinks and the other letters follow
+        const LAND = 1360; // the word goes to its place
+        const APPS = 1540; // the icons, one after the other
 
         const running = [];
         let stage;
@@ -219,105 +217,68 @@
           if (innerWidth !== width) end(); // not a phone's address bar
         }
 
-        function letterBox(text, i) {
-          const range = document.createRange();
-          range.setStart(text, i);
-          range.setEnd(text, i + 1);
-          return range.getBoundingClientRect();
-        }
-
         function play() {
           if (scrollY > 0) return end(); // reopened further down
-          const word = document.querySelector('.wordmark');
-          const text = word.firstChild;
-          const style = getComputedStyle(word);
+          const word = document.querySelector('.wordmark svg');
+          const place = word.getBoundingClientRect();
+          const view = word.viewBox.baseVal;
+          const E = { w: 123.8, h: 136.8 }; // the "e", from 0,0 of the drawing
+          const unit = place.width / view.width;
 
-          // Where each letter of the real word is, kerning included.
-          const boxes = [...text.data].map((_, i) => letterBox(text, i));
-
+          // A copy, so big that its "e" fills the middle of the window. It
+          // starts at that height, `down` from its place.
+          const big = Math.max(Math.min(innerHeight * 0.36, innerWidth * 0.46, 320) / E.h, unit * 1.5);
+          const down = innerHeight / 2 - (place.top + (E.h / 2 - view.y) * unit);
+          const left = root.clientWidth / 2 - (E.w / 2) * big;
+          const top = innerHeight / 2 - down - (E.h / 2 - view.y) * big;
           stage = document.createElement('div');
           stage.className = 'intro-stage';
           stage.setAttribute('aria-hidden', 'true');
-          stage.innerHTML = `<div><div><div></div></div>
-            <svg viewBox="0 0 123.8 136.8">
-              <path d="${OUTLINE}${EYE}" stroke="none" fill="currentColor" fill-rule="evenodd" />
-              <path d="${OUTLINE}" pathLength="1" />
-              <path d="${EYE}" pathLength="1" />
-            </svg></div>`;
+          stage.innerHTML = '<div></div>';
           const lift = stage.firstChild;
-          const [letters, logo] = lift.children;
-          const rest = letters.firstChild; // every letter but the "e"
-          const [body, outline, eye] = logo.children;
+          const copy = word.cloneNode();
+          copy.style.cssText = `left:${left}px;top:${top}px;width:${view.width * big}px;height:${view.height * big}px`;
+          lift.append(copy);
 
-          // A copy of each letter, exactly on top of the real one.
-          const glyphs = boxes.map((box, i) => {
-            const span = document.createElement('span');
-            span.className = 'wordmark';
-            span.textContent = text.data[i];
-            (i ? rest : letters).append(span);
-            return span;
+          // The "e" draws itself, the way it is written.
+          const [e, ...rest] = [...word.children].map((letter) => {
+            const group = document.createElementNS(word.namespaceURI, 'g');
+            letter.getAttribute('d').match(/M[^M]+/g).forEach((line, inner) => {
+              const path = letter.cloneNode();
+              path.setAttribute('d', line);
+              // Nothing shows through a letter that slides in front of another.
+              if (!inner) path.style.fill = 'var(--bg)';
+              group.append(path);
+            });
+            copy.prepend(group);
+            return group;
+          });
+          [...e.children].forEach((path, inner) => {
+            path.setAttribute('pathLength', 1);
+            path.style.strokeDasharray = '1.02 1.1';
+            move(path, { strokeDashoffset: [1.06, 0] }, DRAW + inner * 180, 440 - inner * 180, 'cubic-bezier(.5, 0, .3, 1)');
           });
           document.body.append(stage);
-          glyphs.forEach((span, i) => {
-            const now = letterBox(span.firstChild, 0);
-            span.style.left = `${boxes[i].left - now.left}px`;
-            span.style.top = `${boxes[i].top - now.top}px`;
+
+          // It shrinks into the word's "e", and the other letters slide out
+          // from behind it, one after the other.
+          move(copy, { transform: ['translate(0px, 0px) scale(1)', `translate(${place.left - left}px, ${place.top - top}px) scale(${unit / big})`] }, OPEN, 560, 'cubic-bezier(.62, 0, .16, 1)');
+          const upTo = (x) => `inset(-999px ${(view.width - x) * big}px -999px -999px)`;
+          move(copy, { clipPath: [upTo(E.w), upTo(view.width + 10)] }, OPEN + 160, 320, 'cubic-bezier(.4, .2, .6, 1)');
+          rest.forEach((letter, i) => {
+            move(letter, { opacity: [0, 1] }, OPEN + 160, 1);
+            move(letter, { transform: ['translateX(-55px)', 'translateX(0px)'] }, OPEN + 160 + i * 26, 250, 'cubic-bezier(.2, .7, .2, 1)');
           });
 
-          // The ink of the word's "e", which the logo's "e" turns into. An
-          // empty inline block stands on the line the letters stand on.
-          const foot = document.createElement('b');
-          foot.style.display = 'inline-block';
-          glyphs[0].append(foot);
-          const line = foot.getBoundingClientRect().bottom;
-          foot.remove();
-          const pen = document.createElement('canvas').getContext('2d');
-          pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-          const ink = pen.measureText('e');
-          const to = {
-            x: boxes[0].left - ink.actualBoundingBoxLeft,
-            y: line - ink.actualBoundingBoxAscent,
-            w: ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight,
-            h: ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent,
-          };
-
-          // The logo's "e" starts big, in the middle of the window. The word
-          // opens at that height, `down` from its place.
-          const down = innerHeight / 2 - (to.y + to.h / 2);
-          const h = Math.max(Math.min(innerHeight * 0.36, innerWidth * 0.46, 320), to.h * 1.5);
-          const w = (h * 123.8) / 136.8;
-          const from = { x: (root.clientWidth - w) / 2, y: to.y + to.h / 2 - h / 2, w, h };
-          if (!(to.w > 0 && to.h > 0 && h > 0)) return end();
-          logo.style.cssText = `left:${from.x}px;top:${from.y}px;width:${w}px;height:${h}px`;
-
-          // It draws itself, the way an "e" is written, and fills.
-          [[outline, DRAW, 440], [eye, DRAW + 180, 260]].forEach(([path, delay, duration]) => {
-            path.style.strokeDasharray = '1.02 1.1';
-            move(path, { strokeDashoffset: [1.06, 0] }, delay, duration, 'cubic-bezier(.5, 0, .3, 1)');
-          });
-          move(body, { opacity: [0, 1] }, FILL, 160);
-
-          // It shrinks into the word's "e". The letters make the same journey,
-          // so they stay beside it, and slide out of it one after the other.
-          const open = 'cubic-bezier(.62, 0, .16, 1)';
-          const still = 'translate(0px, 0px) scale(1, 1)';
-          const [sx, sy] = [w / to.w, h / to.h];
-          move(logo, { transform: [still, `translate(${to.x - from.x}px, ${to.y - from.y}px) scale(${1 / sx}, ${1 / sy})`] }, OPEN, 560, open);
-          move(letters, { transform: [`translate(${from.x - to.x * sx}px, ${from.y - to.y * sy}px) scale(${sx}, ${sy})`, still] }, OPEN, 560, open);
-          const size = parseFloat(style.fontSize);
-          const edge = to.x + to.w * 0.92;
-          const upTo = (right) => `inset(-999px ${root.clientWidth - right}px -999px ${edge}px)`;
-          move(rest, { clipPath: [upTo(edge), upTo(boxes[boxes.length - 1].right + size * 0.1)] }, OPEN + 160, 320, 'cubic-bezier(.4, .2, .6, 1)');
-          glyphs.slice(1).forEach((span, i) => {
-            move(span, { transform: [`translateX(${-0.4 * size}px)`, 'none'] }, OPEN + 160 + i * 26, 250, 'cubic-bezier(.2, .7, .2, 1)');
-          });
-          move(glyphs[0], { opacity: [0, 1] }, OPEN + 200, 70);
-          move(logo, { opacity: [1, 0] }, OPEN + 270, 90);
-
-          // The word goes up to its place and takes its own colour, and the
-          // rest of the page comes in.
-          const landing = move(lift, { transform: [`translateY(${down}px)`, 'none'] }, LAND, 460, 'cubic-bezier(.5, 0, .1, 1)');
-          move(letters, { color: [getComputedStyle(stage).color, style.color] }, LAND + 60, 300);
+          // The word goes up to its place, and the rest of the page comes in.
+          // On the way the real word takes over from the copy, so nothing
+          // shifts by a hair once it is there.
+          const title = word.parentNode;
+          const [landing] = [lift, title].map((el) =>
+            move(el, { transform: [`translateY(${down}px)`, 'translateY(0px)'] }, LAND, 460, 'cubic-bezier(.5, 0, .1, 1)')
+          );
+          move(title, { opacity: [0, 1] }, LAND + 170, 1);
+          move(copy, { opacity: [1, 0] }, LAND + 171, 1);
           document.querySelectorAll('.app-list li').forEach((app, i) => {
             move(app, { opacity: [0, 1] }, APPS + i * 60, 160);
             move(app, { transform: ['translateY(18px) scale(.6)', 'none'] }, APPS + i * 60, 380, 'cubic-bezier(.3, 1.5, .5, 1)');

@@ -240,15 +240,6 @@ ul {
   }
 }
 
-.wordmark {
-  font-size: clamp(3.4rem, 19vw, 10rem);
-  font-weight: 900;
-  letter-spacing: -0.06em;
-  line-height: 0.9;
-  /* Optical centring: the tight tracking leaves room on the right. */
-  padding-right: 0.06em;
-}
-
 .apps {
   --gap: clamp(20px, 5vw, 44px);
   position: relative;

@@ -60,11 +60,14 @@ These apply to every evropiani repository, public or private.
   get detailed pages (a hero with a big screenshot, then spotlights that
   alternate words and pictures, then a grid of the rest), the others short
   ones (a hero, a ticked list, the download card).
+- The word on the home page is an inline SVG in the logo's look (the owner's
+  wish, 2026-12-22): an orange outline, every corner rounded, and its "e" is
+  the logo's own.
 - The home page opens with a two-second animation (the owner's wish,
-  2026-12-22): the logo's outline "e" draws itself in the middle, fills,
-  opens into "evropiani", and the word goes to its place as the icons come
-  in from left to right. Once per visit (`sessionStorage`), not when coming
-  from another page here, not with reduced motion; a click, a key or
+  2026-12-22): that "e" draws itself big in the middle, rests a moment, the
+  other letters slide out of it, and the word goes to its place as the icons
+  come in from left to right. Once per visit (`sessionStorage`), not when
+  coming from another page here, not with reduced motion; a click, a key or
   scrolling skips it. It only draws on top: when it ends, the page is the
   plain HTML again. Its style and script are inside `index.html`.
 - Every link is relative, because the site lives under `/Website/` until the
