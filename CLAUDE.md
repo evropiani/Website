@@ -47,8 +47,8 @@ These apply to every evropiani repository, public or private.
 
 - The evropiani website: `site/` is published as it is by
   `.github/workflows/pages.yml` on every push to `main`. Plain HTML and CSS,
-  no build step, no web fonts, no third-party requests; the only script is
-  the address fix in `404.html`.
+  no build step, no web fonts, no third-party requests; the only scripts
+  are the address fix in `404.html` and the opening in `index.html`.
 - The home page is only the word "evropiani" and the app icons with their
   names (the owner's wish), and at the very bottom the update buttons: the
   iPhone source for FlareStore, AltStore and SideStore, and one Obtainium
@@ -60,6 +60,13 @@ These apply to every evropiani repository, public or private.
   get detailed pages (a hero with a big screenshot, then spotlights that
   alternate words and pictures, then a grid of the rest), the others short
   ones (a hero, a ticked list, the download card).
+- The home page opens with a two-second animation (the owner's wish,
+  2026-12-22): the logo's outline "e" draws itself in the middle, fills,
+  opens into "evropiani", and the word goes to its place as the icons come
+  in from left to right. Once per visit (`sessionStorage`), not when coming
+  from another page here, not with reduced motion; a click, a key or
+  scrolling skips it. It only draws on top: when it ends, the page is the
+  plain HTML again. Its style and script are inside `index.html`.
 - Every link is relative, because the site lives under `/Website/` until the
   custom domain is set, and at `/` afterwards. `scripts/check.mjs` fails on
   a link that starts with `/` or points at a missing file. Only the

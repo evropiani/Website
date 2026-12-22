@@ -17,6 +17,82 @@
     <meta property="og:image" content="https://evropiani.com/apple-touch-icon.png" />
     <meta property="og:site_name" content="evropiani" />
     <link rel="stylesheet" href="assets/site.css" />
+    <!-- The opening: the logo's "e" draws itself in the middle, opens into
+         "evropiani", and the word goes to its place as the apps come in. It
+         plays once per visit and not when coming back from an app's page, and
+         without JavaScript or with reduced motion the page is simply there.
+         Its style and script stay in this file, so a browser never pairs one
+         with an older copy of the other. -->
+    <style>
+      /* In place of the usual rise. */
+      .opened .wordmark,
+      .opened .app-list li {
+        animation: none;
+      }
+      .intro h1,
+      .intro .app-list li,
+      .intro .updates {
+        opacity: 0;
+      }
+      .intro-stage {
+        --ember: #e8590c;
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        overflow: hidden;
+        color: var(--ember);
+        cursor: default;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      @media (prefers-color-scheme: dark) {
+        .intro-stage {
+          --ember: #ff7a3d;
+        }
+      }
+      .intro-stage div,
+      .intro-stage svg,
+      .intro-stage span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        max-width: none;
+        transform-origin: 0 0;
+      }
+      .intro-stage div {
+        width: 100%;
+        height: 100%;
+      }
+      .intro-stage svg {
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 8.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .intro-stage span {
+        padding: 0;
+        white-space: pre;
+      }
+    </style>
+    <script>
+      try {
+        if (!sessionStorage.getItem('intro')) {
+          sessionStorage.setItem('intro', 'seen');
+          if (
+            document.referrer.indexOf(location.origin + '/') !== 0 &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            Element.prototype.animate
+          ) {
+            document.documentElement.classList.add('intro', 'opened');
+          }
+        }
+      } catch (e) {
+        // No storage: it would play on every load, so it doesn't play.
+      }
+    </script>
   </head>
   <body>
     <main class="home">
@@ -103,5 +179,171 @@
         <a class="discord" href="https://discord.com/users/319246364246540288"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.249a18.27 18.27 0 0 0-5.487 0 12.6 12.6 0 0 0-.617-1.25.077.077 0 0 0-.079-.036A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127c-.598.35-1.22.644-1.873.891a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.331c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.332-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.332-.946 2.418-2.157 2.418Z"/></svg>@evropiani</a>
       </footer>
     </main>
+    <script>
+      (function () {
+        const root = document.documentElement;
+        if (!root.classList.contains('intro')) return;
+
+        // Milliseconds from the start.
+        const DRAW = 100; // the "e" draws itself
+        const FILL = 520; // and fills
+        const OPEN = 760; // it shrinks and the letters come out of it
+        const LAND = 1220; // the word goes to its place
+        const APPS = 1400; // the icons, one after the other
+
+        // The middle of the logo's line, 8.7 wide, traced from the logo.
+        const OUTLINE =
+          'M41.8 78.7H105.2C114 78.7 119.6 71.2 119.3 61.6C118.5 28.8 97.3 4.7 63.5 4.3C39.6 4.1 19.6 15.7 10 38.1C-0.9 63.6 3.4 100 25.8 118.8C46.4 136 78.9 136.7 101.2 122.4C105 120 109.8 116.5 112 112.5C114.1 108.7 114.3 104 112.3 100.1C110.9 97.3 108.6 95.1 105.6 93.9C93.1 88.9 88.7 103.4 70.8 105.8C66.9 106.3 62.6 106.2 58.7 105.4C52.6 104 47.3 100.9 43.3 96.1C40.6 93 38.5 89.3 37.3 85.2C36.3 81.6 38 78.7 41.8 78.7Z';
+        const EYE =
+          'M41 56.4H81C85.3 56.4 88.2 52.4 86.7 47.5C83.4 37 74.5 30.6 63.5 30.6C52 30.6 42.4 36.5 37.9 47C35.4 52.7 37.4 56.4 41 56.4Z';
+
+        const running = [];
+        let stage;
+
+        function move(el, frames, delay, duration, easing) {
+          running.push(el.animate(frames, { delay, duration, easing: easing || 'ease-out', fill: 'both' }));
+          return running[running.length - 1];
+        }
+
+        // The page as it always is. Also the way out if anything goes wrong.
+        function end() {
+          root.classList.remove('intro');
+          running.forEach((a) => a.cancel());
+          if (stage) stage.remove();
+          ['keydown', 'wheel', 'touchmove', 'scroll'].forEach((type) => removeEventListener(type, end));
+          removeEventListener('resize', resized);
+        }
+
+        const width = innerWidth;
+        function resized() {
+          if (innerWidth !== width) end(); // not a phone's address bar
+        }
+
+        function letterBox(text, i) {
+          const range = document.createRange();
+          range.setStart(text, i);
+          range.setEnd(text, i + 1);
+          return range.getBoundingClientRect();
+        }
+
+        function play() {
+          if (scrollY > 0) return end(); // reopened further down
+          const word = document.querySelector('.wordmark');
+          const text = word.firstChild;
+          const style = getComputedStyle(word);
+
+          // Where each letter of the real word is, kerning included.
+          const boxes = [...text.data].map((_, i) => letterBox(text, i));
+
+          stage = document.createElement('div');
+          stage.className = 'intro-stage';
+          stage.setAttribute('aria-hidden', 'true');
+          stage.innerHTML = `<div><div><div></div></div>
+            <svg viewBox="0 0 123.8 136.8">
+              <path d="${OUTLINE}${EYE}" stroke="none" fill="currentColor" fill-rule="evenodd" />
+              <path d="${OUTLINE}" pathLength="1" />
+              <path d="${EYE}" pathLength="1" />
+            </svg></div>`;
+          const lift = stage.firstChild;
+          const [letters, logo] = lift.children;
+          const rest = letters.firstChild; // every letter but the "e"
+          const [body, outline, eye] = logo.children;
+
+          // A copy of each letter, exactly on top of the real one.
+          const glyphs = boxes.map((box, i) => {
+            const span = document.createElement('span');
+            span.className = 'wordmark';
+            span.textContent = text.data[i];
+            (i ? rest : letters).append(span);
+            return span;
+          });
+          document.body.append(stage);
+          glyphs.forEach((span, i) => {
+            const now = letterBox(span.firstChild, 0);
+            span.style.left = `${boxes[i].left - now.left}px`;
+            span.style.top = `${boxes[i].top - now.top}px`;
+          });
+
+          // The ink of the word's "e", which the logo's "e" turns into. An
+          // empty inline block stands on the line the letters stand on.
+          const foot = document.createElement('b');
+          foot.style.display = 'inline-block';
+          glyphs[0].append(foot);
+          const line = foot.getBoundingClientRect().bottom;
+          foot.remove();
+          const pen = document.createElement('canvas').getContext('2d');
+          pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+          const ink = pen.measureText('e');
+          const to = {
+            x: boxes[0].left - ink.actualBoundingBoxLeft,
+            y: line - ink.actualBoundingBoxAscent,
+            w: ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight,
+            h: ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent,
+          };
+
+          // The logo's "e" starts big, in the middle of the window. The word
+          // opens at that height, `down` from its place.
+          const down = innerHeight / 2 - (to.y + to.h / 2);
+          const h = Math.max(Math.min(innerHeight * 0.36, innerWidth * 0.46, 320), to.h * 1.5);
+          const w = (h * 123.8) / 136.8;
+          const from = { x: (root.clientWidth - w) / 2, y: to.y + to.h / 2 - h / 2, w, h };
+          if (!(to.w > 0 && to.h > 0 && h > 0)) return end();
+          logo.style.cssText = `left:${from.x}px;top:${from.y}px;width:${w}px;height:${h}px`;
+
+          // It draws itself, the way an "e" is written, and fills.
+          [[outline, DRAW, 440], [eye, DRAW + 180, 260]].forEach(([path, delay, duration]) => {
+            path.style.strokeDasharray = '1.02 1.1';
+            move(path, { strokeDashoffset: [1.06, 0] }, delay, duration, 'cubic-bezier(.5, 0, .3, 1)');
+          });
+          move(body, { opacity: [0, 1] }, FILL, 160);
+
+          // It shrinks into the word's "e". The letters make the same journey,
+          // so they stay beside it, and slide out of it one after the other.
+          const open = 'cubic-bezier(.62, 0, .16, 1)';
+          const still = 'translate(0px, 0px) scale(1, 1)';
+          const [sx, sy] = [w / to.w, h / to.h];
+          move(logo, { transform: [still, `translate(${to.x - from.x}px, ${to.y - from.y}px) scale(${1 / sx}, ${1 / sy})`] }, OPEN, 560, open);
+          move(letters, { transform: [`translate(${from.x - to.x * sx}px, ${from.y - to.y * sy}px) scale(${sx}, ${sy})`, still] }, OPEN, 560, open);
+          const size = parseFloat(style.fontSize);
+          const edge = to.x + to.w * 0.92;
+          const upTo = (right) => `inset(-999px ${root.clientWidth - right}px -999px ${edge}px)`;
+          move(rest, { clipPath: [upTo(edge), upTo(boxes[boxes.length - 1].right + size * 0.1)] }, OPEN + 160, 320, 'cubic-bezier(.4, .2, .6, 1)');
+          glyphs.slice(1).forEach((span, i) => {
+            move(span, { transform: [`translateX(${-0.4 * size}px)`, 'none'] }, OPEN + 160 + i * 26, 250, 'cubic-bezier(.2, .7, .2, 1)');
+          });
+          move(glyphs[0], { opacity: [0, 1] }, OPEN + 200, 70);
+          move(logo, { opacity: [1, 0] }, OPEN + 270, 90);
+
+          // The word goes up to its place and takes its own colour, and the
+          // rest of the page comes in.
+          const landing = move(lift, { transform: [`translateY(${down}px)`, 'none'] }, LAND, 460, 'cubic-bezier(.5, 0, .1, 1)');
+          move(letters, { color: [getComputedStyle(stage).color, style.color] }, LAND + 60, 300);
+          document.querySelectorAll('.app-list li').forEach((app, i) => {
+            move(app, { opacity: [0, 1] }, APPS + i * 60, 160);
+            move(app, { transform: ['translateY(18px) scale(.6)', 'none'] }, APPS + i * 60, 380, 'cubic-bezier(.3, 1.5, .5, 1)');
+          });
+          move(document.querySelector('.updates'), { opacity: [0, 1] }, APPS + 200, 360);
+
+          // A click skips it; once the word is there, a click is for the page.
+          stage.addEventListener('click', end);
+          landing.finished.then(() => (stage.style.pointerEvents = 'none')).catch(() => {});
+          ['keydown', 'wheel', 'touchmove', 'scroll'].forEach((type) => addEventListener(type, end, { passive: true }));
+          addEventListener('resize', resized);
+          Promise.all(running.map((a) => a.finished)).then(end, () => {});
+        }
+
+        function start() {
+          if (document.hidden) return; // opened in the background: wait
+          document.removeEventListener('visibilitychange', start);
+          try {
+            play();
+          } catch (e) {
+            end();
+          }
+        }
+        document.addEventListener('visibilitychange', start);
+        start();
+      })();
+    </script>
   </body>
 </html>
