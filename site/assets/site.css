@@ -925,7 +925,7 @@ footer nav + nav {
 
   /* Arriving: a quarter second's rest on the icon first; between apps the
      card is already open and only glides. */
-  .apps:has(a:is([href="Kultr/"], [href="Kinema/"], [href="KSocial/"]):hover) .peek {
+  .apps:has(a:is([href="Kultr/"], [href="Kinema/"], [href="KSocial/"], [href="Klean/"]):hover) .peek {
     opacity: 1;
     transform: none;
     transition: opacity 0.2s ease 0.25s, transform 0.2s ease 0.25s, translate 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
@@ -971,7 +971,8 @@ footer nav + nav {
 
   .apps:has([href="Kultr/"]:hover) .peek-shots.kultr,
   .apps:has([href="Kinema/"]:hover) .peek-shots.kinema,
-  .apps:has([href="KSocial/"]:hover) .peek-shots.ksocial {
+  .apps:has([href="KSocial/"]:hover) .peek-shots.ksocial,
+  .apps:has([href="Klean/"]:hover) .peek-shots.klean {
     opacity: 1;
     animation-play-state: running;
   }
