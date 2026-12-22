@@ -83,9 +83,10 @@ These apply to every evropiani repository, public or private.
   phone screenshots in one small card above it (the owner's wish,
   2026-12-18): it glides between icons, and slides along when an app has
   more than three. CSS only (`:has()` in `site.css`, "Screenshot peek"),
-  not on phones or windows under 960px. Kultr, Kinema, KSocial and Klean
-  (since 2026-12-22) have a strip; KTube has none on purpose (its
-  screenshots show other people's videos and download buttons). The thumbnails
+  not on phones or windows under 960px. Every app has a strip (Klean and
+  KTube since 2026-12-22). KTube's, like the pictures on its page, leave out
+  the shots with a Download button, the "No ads" line in Settings or the
+  YouTube sign-in, so the page stays careful. The thumbnails
   (192px wide) are in `site/assets/img/peek/`, made from each app's
   `docs/screenshots/`. To give an app one: a strip in `.peek` (the first
   three pictures again at the end) and its `href` in the two `:has()`
