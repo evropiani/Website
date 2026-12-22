@@ -46,6 +46,23 @@
         width: clamp(227px, 80vw, 690px);
       }
 
+      /* The apps' icons as plain drawings, without their tile and its orange
+         (that is the word's here); orange under the mouse. */
+      .drawing {
+        width: 80px;
+        height: 80px;
+        margin-block: -10px -8px;
+        background: var(--ink);
+        -webkit-mask: center / 100% no-repeat;
+        mask: center / 100% no-repeat;
+        transition: background var(--ease), transform var(--ease);
+      }
+      a:hover .drawing,
+      a:active .drawing {
+        background: var(--ember);
+        transform: translateY(-4px);
+      }
+
       /* In place of the usual rise. */
       .opened .wordmark,
       .opened .app-list li {
@@ -105,11 +122,11 @@
         </h1>
         <div class="apps">
           <ul class="app-list" aria-label="Apps">
-            <li><a href="Kultr/"><img class="icon" src="assets/img/apps/kultr.webp" alt="" width="88" height="88" /><span>Kultr</span></a></li>
-            <li><a href="Kinema/"><img class="icon" src="assets/img/apps/kinema.webp" alt="" width="88" height="88" /><span>Kinema</span></a></li>
-            <li><a href="KTube/"><img class="icon" src="assets/img/apps/ktube.webp" alt="" width="88" height="88" /><span>KTube</span></a></li>
-            <li><a href="KSocial/"><img class="icon" src="assets/img/apps/ksocial.webp" alt="" width="88" height="88" /><span>KSocial</span></a></li>
-            <li><a href="Klean/"><img class="icon" src="assets/img/apps/klean.webp" alt="" width="88" height="88" /><span>Klean</span></a></li>
+            <li><a href="Kultr/"><span class="drawing" style="-webkit-mask-image: url(assets/img/apps/lines/kultr.webp); mask-image: url(assets/img/apps/lines/kultr.webp)"></span><span>Kultr</span></a></li>
+            <li><a href="Kinema/"><span class="drawing" style="-webkit-mask-image: url(assets/img/apps/lines/kinema.webp); mask-image: url(assets/img/apps/lines/kinema.webp)"></span><span>Kinema</span></a></li>
+            <li><a href="KTube/"><span class="drawing" style="-webkit-mask-image: url(assets/img/apps/lines/ktube.webp); mask-image: url(assets/img/apps/lines/ktube.webp)"></span><span>KTube</span></a></li>
+            <li><a href="KSocial/"><span class="drawing" style="-webkit-mask-image: url(assets/img/apps/lines/ksocial.webp); mask-image: url(assets/img/apps/lines/ksocial.webp)"></span><span>KSocial</span></a></li>
+            <li><a href="Klean/"><span class="drawing" style="-webkit-mask-image: url(assets/img/apps/lines/klean.webp); mask-image: url(assets/img/apps/lines/klean.webp)"></span><span>Klean</span></a></li>
           </ul>
           <div class="peek" aria-hidden="true">
             <div class="peek-view">
