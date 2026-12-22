@@ -119,6 +119,17 @@ ul {
   justify-content: center;
   gap: clamp(40px, 8vh, 72px);
   padding: 56px 0;
+  transition: padding-bottom 0.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* Held in place while the line under it goes up (the script in index.html). */
+
+.home-main.pinned {
+  justify-content: flex-start;
+}
+
+.home-main:has(+ .updates [aria-expanded='true']) {
+  padding-bottom: 28px;
 }
 
 /* The very bottom of the home page: a line with "Download" in it. A click
@@ -912,6 +923,7 @@ footer nav + nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-main,
   .updates-fold,
   [aria-expanded='true'] + .updates-fold {
     transition: none;

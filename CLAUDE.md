@@ -53,7 +53,8 @@ These apply to every evropiani repository, public or private.
 - The home page is only the word "evropiani" and the app icons with their
   names (the owner's wish), and at the very bottom a line with "Download" in
   it, and under it only the Discord logo with @evropiani (no explanation
-  text, the owner's wish). A click on the line moves it up and shows the
+  text, the owner's wish). A click on the line moves it up (the word
+  and the icons stay where they are) and shows the
   update buttons: the iPhone source for FlareStore, AltStore and SideStore,
   and one Obtainium button per Android app (an Obtainium link adds one app).
   They are smaller there than on the app pages. Each app has its

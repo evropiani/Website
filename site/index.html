@@ -206,10 +206,26 @@
       </footer>
     </main>
     <script>
+      // Holds the word and the apps where they are, so that only the line at
+      // the bottom moves.
+      function pin() {
+        const home = document.querySelector('.home');
+        const main = home.querySelector('.home-main');
+        const box = (el) => el.getBoundingClientRect();
+        const closed = box(home.querySelector('.updates')).height - box(home.querySelector('.updates-fold')).height;
+        const content = box(main.lastElementChild).bottom - box(main.firstElementChild).top;
+        const free = parseFloat(getComputedStyle(home).minHeight) - closed - content;
+        main.classList.add('pinned');
+        main.style.paddingTop = `${Math.max(56, free / 2)}px`;
+      }
+      addEventListener('resize', () => {
+        if (document.querySelector('.pinned')) pin();
+      });
       // The line at the bottom goes up and shows the store badges, and back.
       document.querySelector('.updates-line').addEventListener('click', (event) => {
         const line = event.currentTarget;
         const open = line.getAttribute('aria-expanded') !== 'true';
+        pin();
         line.setAttribute('aria-expanded', String(open));
         // Where the page is longer than the window, stay at its end meanwhile,
         // so the line goes up there too.
