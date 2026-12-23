@@ -85,10 +85,10 @@ These apply to every evropiani repository, public or private.
   `https://evropiani.com/` in full; the check keeps them pointing at real
   files.
 - `site/announcements.json` is the original of the in-app announcements every
-  K app reads; edit it here (kultr.cc copies it for older app versions).
-  `scripts/check.mjs` stops the deploy on a mistake. Never reuse or change an
-  `id`: a new one shows the announcement to everyone again. The owner approves
-  each text first, because it can't be taken back.
+  K app reads; edit it here. `scripts/check.mjs` stops the deploy on a
+  mistake. Never reuse or change an `id`: a new one shows the announcement to
+  everyone again. The owner approves each text first, because it can't be
+  taken back.
 - `apps.json` (the iPhone source) is not in git: `scripts/copies.mjs` copies it
   in at deploy time from the source gist, and the workflow's timer redeploys
   when it changed.

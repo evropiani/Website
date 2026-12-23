@@ -89,7 +89,7 @@ jobs:
           LIVE: ${{ steps.pages.outputs.base_url }}
           BASE: ${{ steps.pages.outputs.base_path }}
         run: |
-          # The player is Kultr's main branch, the same as web.kultr.cc.
+          # The player is Kultr's main branch.
           # KultrWeb/build.txt on the live site says which commit it is.
           SHA="$(git ls-remote https://github.com/evropiani/Kultr.git refs/heads/main | cut -f1)"
           if [ -z "$SHA" ]; then
