@@ -1,14 +1,12 @@
-// Puts the two files the apps read into site/ before a deploy:
+// Puts the iPhone source into site/ before a deploy:
 //
-//   apps.json           the iPhone source (AltStore, SideStore, FlareStore),
-//                       copied from the gist that every app's release updates
-//   announcements.json  the in-app announcements, copied from kultr.cc
+//   apps.json   what AltStore, SideStore and FlareStore read, copied from the
+//               gist that every app's release updates
 //
-// Neither is kept in git: the gist and kultr.cc stay the originals, and this
-// site serves the same bytes at evropiani.com/apps.json and
-// evropiani.com/announcements.json. If an original can't be read, or doesn't
-// look right, the copy that is live now is kept; if there is none either,
-// the deploy stops and the old site stays.
+// It is not kept in git: the gist stays the original, and this site serves
+// the same bytes at evropiani.com/apps.json. If the gist can't be read, or
+// doesn't look right, the copy that is live now is kept; if there is none
+// either, the deploy stops and the old site stays.
 //
 // Run with: node scripts/copies.mjs
 //   LIVE   the address the site is live at now (from actions/configure-pages);
@@ -26,12 +24,6 @@ const COPIES = [
       Array.isArray(json.apps) &&
       json.apps.length > 0 &&
       json.apps.every((app) => app.bundleIdentifier && app.downloadURL),
-  },
-  {
-    file: 'announcements.json',
-    from: 'https://kultr.cc/announcements.json',
-    check: (json) =>
-      Array.isArray(json.announcements) && json.announcements.every((item) => item.id && item.title),
   },
 ];
 

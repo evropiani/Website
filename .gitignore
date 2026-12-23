@@ -15,7 +15,6 @@ node_modules/
 *.pem
 *.mobileprovision
 
-# Put in at deploy time: copies (scripts/copies.mjs) and Kultr's web player
+# Put in at deploy time: the iPhone source (scripts/copies.mjs) and Kultr's web player
 site/apps.json
-site/announcements.json
 site/KultrWeb/

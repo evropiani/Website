@@ -84,10 +84,14 @@ These apply to every evropiani repository, public or private.
   canonical and og: tags, `sitemap.xml` and the iPhone source badges write
   `https://evropiani.com/` in full; the check keeps them pointing at real
   files.
-- `apps.json` (the iPhone source) and `announcements.json` are not in git:
-  `scripts/copies.mjs` copies them in at deploy time from the source gist and
-  from kultr.cc, and the workflow's half-hourly timer redeploys when either
-  changed. Edit announcements in Kultr_Website, not here.
+- `site/announcements.json` is the original of the in-app announcements every
+  K app reads; edit it here (kultr.cc copies it for older app versions).
+  `scripts/check.mjs` stops the deploy on a mistake. Never reuse or change an
+  `id`: a new one shows the announcement to everyone again. The owner approves
+  each text first, because it can't be taken back.
+- `apps.json` (the iPhone source) is not in git: `scripts/copies.mjs` copies it
+  in at deploy time from the source gist, and the workflow's timer redeploys
+  when it changed.
 - `KultrWeb/` is Kultr's web player (owner's wish, 2026-12-14), not in git
   either: every deploy builds the Kultr repository's `main` with
   `KULTR_BASE=<base>/KultrWeb/`, and the timer redeploys when that branch

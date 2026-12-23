@@ -1,0 +1,31 @@
+{
+  "announcements": [
+    {
+      "id": "new-source-link-2026-12",
+      "title": "Important: new source link",
+      "body": "The link for getting my apps in your sideloading store has changed. Please remove the old evropiani source, then tap the button below and add the new one by tapping your store on the website.",
+      "link": "https://evropiani.com/",
+      "button": "evropiani.com",
+      "platforms": [
+        "ios"
+      ]
+    },
+    {
+      "id": "discord-server-2026-12",
+      "title": "Got any questions, ideas, or problems?",
+      "body": "Pop over and join the Discord server to ask away!",
+      "link": "https://discord.gg/uWeMFHJbN7",
+      "button": "Join the Discord"
+    },
+    {
+      "id": "evropiani-source-2026-12",
+      "title": "More apps from evropiani",
+      "body": "Have you had a chance to look at my other apps yet? Why not add the evropiani source to your sideloading app? It’s the perfect way to download and update them with ease!",
+      "link": "https://evropiani.com/",
+      "button": "Add the source",
+      "platforms": [
+        "ios"
+      ]
+    }
+  ]
+}

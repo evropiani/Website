@@ -1,13 +1,13 @@
 name: Deploy the website
 
 # Publishes site/ to GitHub Pages on every push to main. The site is plain
-# HTML and CSS: check the links, copy in the iPhone source and the
-# announcements (scripts/copies.mjs), build Kultr's web player from the
-# Kultr repository into KultrWeb/, upload, deploy.
+# HTML and CSS: check the links and the announcements, copy in the iPhone
+# source (scripts/copies.mjs), build Kultr's web player from the Kultr
+# repository into KultrWeb/, upload, deploy.
 #
-# Every half hour it also looks whether the source gist, kultr.cc's
-# announcements or Kultr's main branch changed, and deploys only then, so
-# all three follow within about half an hour.
+# A timer also looks whether the source gist or Kultr's main branch changed,
+# and deploys only then. It asks for every half hour, but GitHub often runs
+# it only every few hours; run the workflow by hand when it can't wait.
 
 on:
   push:
@@ -43,7 +43,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Every local link resolves
+      - name: Every local link resolves, and the announcements are fine
         run: node scripts/check.mjs
 
       - name: GitHub Pages is on
@@ -75,7 +75,7 @@ jobs:
         id: pages
         if: steps.on.outputs.on == 'true'
 
-      - name: Copy in the iPhone source and the announcements
+      - name: Copy in the iPhone source
         id: copies
         if: steps.on.outputs.on == 'true'
         env:
@@ -182,7 +182,7 @@ jobs:
         run: |
           # GitHub switches off a timer after 60 days without a commit, and
           # this repository can go that long. Turning the workflow on again
-          # keeps the copies and the player following their originals.
+          # keeps the source and the player following their originals.
           gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/enable" \
             || echo "::warning::Could not keep the timer on."
 
