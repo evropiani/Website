@@ -1083,7 +1083,7 @@ footer nav + nav {
 }
 
 /* The same badges in each app page's "Updates on iPhone" card, and the
-   Obtainium badge in Kultr's Android card. */
+   Flatpak and Obtainium badges in Kultr's Linux and Android cards. */
 
 .card.source .badges {
   flex: 1 1 auto;

@@ -97,6 +97,11 @@ These apply to every evropiani repository, public or private.
   `KULTR_BASE=<base>/KultrWeb/`, and the timer redeploys when that branch
   moves. `404.html` serves the player for any address under `KultrWeb/`. It
   is not on the home page; the Kultr page's browser buttons open it.
+- `flatpak/` is Kultr's Flatpak repository (owner's wish, 2026-12-23), not in
+  git either: every deploy unpacks `flatpak-repository.tar` from Kultr's
+  newest release, already signed there, and the timer redeploys when a newer
+  release is out. Linux computers ask it for updates, so its address must not
+  change. The Flatpak badge on the Kultr page opens `Kultr.flatpakref`.
 - A new app: a folder with an `index.html` like the short pages, its icon
   in `site/assets/img/apps/` and its lines in `lines/` there, a link with the
   drawing on the home page, a link in every

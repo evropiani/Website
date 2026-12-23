@@ -3,10 +3,11 @@ name: Deploy the website
 # Publishes site/ to GitHub Pages on every push to main. The site is plain
 # HTML and CSS: check the links and the announcements, copy in the iPhone
 # source (scripts/copies.mjs), build Kultr's web player from the Kultr
-# repository into KultrWeb/, upload, deploy.
+# repository into KultrWeb/, unpack the Flatpak repository of Kultr's newest
+# release into flatpak/, upload, deploy.
 #
-# A timer also looks whether the source gist or Kultr's main branch changed,
-# and deploys only then. It asks for every half hour, but GitHub often runs
+# A timer also looks whether the source gist, Kultr's main branch or its
+# newest release changed, and deploys only then. It asks for every half hour, but GitHub often runs
 # it only every few hours; run the workflow by hand when it can't wait.
 
 on:
@@ -107,6 +108,25 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Is there a newer Flatpak?
+        id: flatpak
+        if: steps.on.outputs.on == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIVE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          # Kultr's release has its Flatpak repository ready and signed.
+          # flatpak/version.txt on the live site says which one is there.
+          NEWEST="$(gh api repos/evropiani/Kultr/releases/latest --jq '.tag_name | ltrimstr("v")')"
+          LIVE_VERSION="$(curl -fsS "${LIVE%/}/flatpak/version.txt?t=$(date +%s)" 2>/dev/null | head -c 20 || true)"
+          echo "The newest Kultr is $NEWEST, the Flatpak here ${LIVE_VERSION:-not there yet}."
+          echo "version=$NEWEST" >> "$GITHUB_OUTPUT"
+          if [ "$NEWEST" = "$LIVE_VERSION" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Deploy this time?
         id: decide
         if: steps.on.outputs.on == 'true'
@@ -114,8 +134,9 @@ jobs:
           EVENT: ${{ github.event_name }}
           COPIES: ${{ steps.copies.outputs.changed }}
           KULTR: ${{ steps.kultr.outputs.changed }}
+          FLATPAK: ${{ steps.flatpak.outputs.changed }}
         run: |
-          if [ "$EVENT" != "schedule" ] || [ "$COPIES" = "true" ] || [ "$KULTR" = "true" ]; then
+          if [ "$EVENT" != "schedule" ] || [ "$COPIES" = "true" ] || [ "$KULTR" = "true" ] || [ "$FLATPAK" = "true" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
             echo "Nothing changed; no deploy."
@@ -169,6 +190,20 @@ jobs:
           rm -rf site/KultrWeb
           cp -R _player site/KultrWeb
           echo "$SHA" > site/KultrWeb/build.txt
+
+      - name: Put Kultr's Flatpak repository into flatpak/
+        if: steps.decide.outputs.deploy == 'true'
+        env:
+          VERSION: ${{ steps.flatpak.outputs.version }}
+        run: |
+          rm -rf site/flatpak
+          curl -fsSL --retry 5 --retry-all-errors -o flatpak-repository.tar \
+            "https://github.com/evropiani/Kultr/releases/download/v$VERSION/flatpak-repository.tar"
+          tar -C site -xf flatpak-repository.tar
+          test "$(cat site/flatpak/version.txt)" = "$VERSION"
+          test -s site/flatpak/Kultr.flatpakref -a -s site/flatpak/repo/summary.sig
+          # GitHub Pages takes sites up to 1 GB.
+          du -sh site/flatpak site
 
       - uses: actions/upload-pages-artifact@v3
         if: steps.decide.outputs.deploy == 'true'
