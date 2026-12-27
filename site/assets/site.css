@@ -592,10 +592,6 @@ section > h2 {
   flex: 1 1 auto;
 }
 
-section > h2 + .card.source {
-  margin-top: 0;
-}
-
 .tag {
   color: var(--ink-3);
   font-size: 14px;
@@ -710,14 +706,48 @@ footer a[aria-current='page'] {
 }
 
 
-/* An app's download card: the button keeps a sensible width on a computer. */
+/* The two ways to get an app on an iPhone, side by side: cheap and free. */
 
-.card.get .actions {
-  justify-content: flex-end;
+.get {
+  max-width: 640px;
+  margin: -12px auto 24px;
+  text-align: center;
+  text-wrap: pretty;
 }
 
-.card.get .btn {
-  flex: 0 1 280px;
+.get .tag {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ways-title {
+  margin: 40px 0 20px;
+  font-size: 22px;
+  text-align: center;
+  scroll-margin-top: 24px;
+}
+
+.ways h3 {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 10px;
+}
+
+.ways h3 img {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+/* The buttons right under the text, so they stand level. */
+
+.ways .actions {
+  margin-top: 0;
+}
+
+.ways strong {
+  color: var(--ink);
 }
 
 /* A big screenshot under the hero, with a phone over its corner. */

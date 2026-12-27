@@ -119,6 +119,14 @@ These apply to every evropiani repository, public or private.
   `docs/screenshots/`. To give an app one: a strip in `.peek` (the first
   three pictures again at the end) and its `href` in the two `:has()`
   rules.
+- Getting an app on an iPhone is two cards, "Cheap" and "Free", on every app
+  page (the owner's wish, 2026-12-27): FlareStore first, as by far the easiest
+  method, with the owner's referral link https://flarestore.vip/r/evropiani
+  and a line that says it is one; then your own Apple ID. The app
+  repositories' READMEs and install guides have the same order. The "Add to
+  FlareStore" badges are something else: they add the source.
+- The code is under the GPL 3.0, Kultr's web player under the AGPL 3.0.
+  `NOTICE` says what the license leaves out (names, logos, store badges).
 - The store buttons are the black badges with each store's logo
   (`site/assets/img/stores/`), the same on every page, and always in the
   order FlareStore, AltStore, SideStore, then Obtainium.
